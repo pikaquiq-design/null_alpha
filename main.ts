@@ -24,6 +24,7 @@ scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile22`, function (sprite, 
             . . c c c c . . . . . . b b b . . . 
             `, SpriteKind.Enemy)
         tiles.placeOnTile(jelly, value)
+        jelly.follow(hero)
         tiles.setTileAt(value, assets.tile`myTile19`)
     }
 })
@@ -271,8 +272,8 @@ controller.right.onEvent(ControllerButtonEvent.Pressed, function () {
 })
 function bossScene () {
     tiles.setCurrentTilemap(tilemap`level2`)
-    tiles.placeOnRandomTile(hero, assets.tile`transparency16`)
-    tiles.setTileAt(tiles.getTileLocation(8, 11), assets.tile`transparency16`)
+    tiles.placeOnRandomTile(hero, assets.tile`myTile20`)
+    tiles.setTileAt(tiles.getTileLocation(8, 11), assets.tile`myTile19`)
     _null = sprites.create(img`
         ................................................................
         ................................................................
@@ -339,8 +340,8 @@ function bossScene () {
         ................................................................
         ................................................................
         `, SpriteKind.boss)
-    tiles.placeOnRandomTile(_null, assets.tile`transparency16`)
-    tiles.setTileAt(tiles.getTileLocation(8, 8), assets.tile`transparency16`)
+    tiles.placeOnRandomTile(_null, assets.tile`myTile24`)
+    tiles.setTileAt(tiles.getTileLocation(8, 8), assets.tile`myTile19`)
     game.setDialogTextColor(1)
     game.setDialogFrame(img`
         1111111111111111111111111111111111111111..
@@ -1130,13 +1131,13 @@ let bossbar: StatusBarSprite = null
 let bar_ui: Sprite = null
 let _null: Sprite = null
 let dir = 0
-let hero: Sprite = null
 let IsAttacking = 0
+let hero: Sprite = null
 let jelly: Sprite = null
 let PlayingGame = 0
 let BossTime = 0
 let debug_stats = ""
-color.setColor(1, color.rgb(255, 255, 255), 500)
+color.setColor(11, color.rgb(221, 152, 210))
 let skipDialougue = "OFF"
 debug_stats = "OFF"
 BossTime = 0
