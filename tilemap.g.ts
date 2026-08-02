@@ -52,29 +52,15 @@ namespace myTiles {
     export const tile24 = image.ofBuffer(hex``);
     //% fixedInstance jres blockIdentity=images._tile
     export const tile26 = image.ofBuffer(hex``);
+    //% fixedInstance jres blockIdentity=images._tile
+    export const tile27 = image.ofBuffer(hex``);
+    //% fixedInstance jres blockIdentity=images._tile
+    export const tile28 = image.ofBuffer(hex``);
+    //% fixedInstance jres blockIdentity=images._tile
+    export const tile25 = image.ofBuffer(hex``);
 
     helpers._registerFactory("tilemap", function(name: string) {
         switch(helpers.stringTrim(name)) {
-            case "level1":
-            case "level1":return tiles.createTilemap(hex`110011000c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0a060606060606060606060606060b0c0c050e0e0e130e0e0e0e0e0e0e0e0e020c0c050e0e0e130e0e0e0e0e0e0e0e0e020c0c050e0e0e130e0e0e0e0e0e0e0e0e020c0c050e0e0e030e0e0e0e0e0e0e0e0e020c0c050e0e0e040e0e0e0e120e0e0e0e020c0c050e110e040e0e0e0e0e0e0e0e0e020c0c050e0e0e040e0e0e0e0e0e0e0e0e020c0c090101010d0e0e0e0e0e0e0e0e0e07060b0c0c0c0c050e0e0e0e0e0e0e0e0e0f10020c0c0c0c090101010101010101010101080c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c`, img`
-. . . . . . . . . . . . . . . . . 
-. . . . . . . . . . . . . . . . . 
-. . . . . . . . . . . . . . . . . 
-. . . . . . . . . . . . . . . . . 
-. . . . . . . . . . . . . . . . . 
-. . . . . . . . . . . . . . . . . 
-. . . . . . . . . . . . . . . . . 
-. . . . . . . . . . . . . . . . . 
-. . . . . . . . . . . . . . . . . 
-. . . . . . . . . . . . . . . . . 
-. . . . . . . . . . . . . . . . . 
-. . . . . . . . . . . . . . . . . 
-. . . . . . . . . . . . . . . . . 
-. . . . . . . . . . . . . . . . . 
-. . . . . . . . . . . . . . . . . 
-. . . . . . . . . . . . . . . . . 
-. . . . . . . . . . . . . . . . . 
-`, [myTiles.transparency16,myTiles.tile2,myTiles.tile5,myTiles.tile17,myTiles.tile7,myTiles.tile3,myTiles.tile4,myTiles.tile10,myTiles.tile11,myTiles.tile12,myTiles.tile13,myTiles.tile14,myTiles.tile15,myTiles.tile20,myTiles.tile21,sprites.dungeon.stairLadder,sprites.dungeon.stairLarge,myTiles.tile22,myTiles.tile23,myTiles.tile24,myTiles.tile26], TileScale.Sixteen);
             case "level2":
             case "level2":return tiles.createTilemap(hex`1300130000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000`, img`
 ...................
@@ -97,6 +83,26 @@ namespace myTiles {
 ...................
 ...................
 `, [myTiles.transparency16], TileScale.Sixteen);
+            case "level1":
+            case "level1":return tiles.createTilemap(hex`110011000c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0a060606060606060606060606060b0c0c05160e0e130e0e0e0e0e0e0e0e15020c0c050e0e0e130e0e0e0e0e0e0e0e14020c0c050e0e0e130e0e0e0e0e0e0e0e0e020c0c050e0e0e030e0e0e0e0e0e0e0e0e020c0c050e0e0e040e0e0e0e120e0e0e0e020c0c050e110e040e0e0e0e0e0e0e0e0e020c0c050e0e0e040e0e0e0e0e0e0e0e0e020c0c090101010d0e0e0e0e0e0e0e0e0e07060b0c0c0c0c050e0e0e0e0e0e0e0e0e0f10020c0c0c0c090101010101010101010101080c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c`, img`
+. . . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . . 
+2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 . . 
+2 . . . . . . . . . . . . . 2 . . 
+2 . . . . . . . . . . . . . 2 . . 
+2 . . . . . . . . . . . . . 2 . . 
+2 . . . 2 . . . . . . . . . 2 . . 
+2 . . . 2 . . . . . . . . . 2 . . 
+2 . . . 2 . . . . . . . . . 2 . . 
+2 . . . 2 . . . . . . . . . 2 . . 
+2 2 2 2 2 . . . . . . . . . 2 2 2 
+. . . . 2 . . . . . . . . . 2 . 2 
+. . . . 2 2 2 2 2 2 2 2 2 2 2 2 2 
+. . . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . . 
+`, [myTiles.transparency16,myTiles.tile2,myTiles.tile5,myTiles.tile17,myTiles.tile7,myTiles.tile3,myTiles.tile4,myTiles.tile10,myTiles.tile11,myTiles.tile12,myTiles.tile13,myTiles.tile14,myTiles.tile15,myTiles.tile20,myTiles.tile21,sprites.dungeon.stairLadder,sprites.dungeon.stairLarge,myTiles.tile22,myTiles.tile23,myTiles.tile24,myTiles.tile27,myTiles.tile28,myTiles.tile25], TileScale.Sixteen);
         }
         return null;
     })
@@ -154,6 +160,12 @@ namespace myTiles {
             case "tile24":return tile24;
             case "myTile24":
             case "tile26":return tile26;
+            case "myTile25":
+            case "tile27":return tile27;
+            case "myTile26":
+            case "tile28":return tile28;
+            case "myTile23":
+            case "tile25":return tile25;
         }
         return null;
     })

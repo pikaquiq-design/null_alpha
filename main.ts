@@ -24,8 +24,439 @@ scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile22`, function (sprite, 
             . . c c c c . . . . . . b b b . . . 
             `, SpriteKind.Enemy)
         tiles.placeOnTile(jelly, value)
-        jelly.follow(hero)
+        jelly.follow(hero, 35)
         tiles.setTileAt(value, assets.tile`myTile19`)
+        characterAnimations.loopFrames(
+        jelly,
+        [img`
+            . . c c c c . . . . . . b b b . . . 
+            . c a a a a c . . . . b . . . . . . 
+            c a a a b b c b b b b . . . . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a b b b c b b b b b b b . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a a b b c b b b b . . . . . . . 
+            . c a a a a c . . . . b . . . . . . 
+            . . c c c c . . . . . . b b b . . . 
+            `,img`
+            . . c c c c . . . . . . . . . . . . 
+            . c a a a a c . . . . b b b b b . . 
+            c a a a b b c b b b b . . . . . b . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a b b b c b b b b b b b . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a a b b c b b b b . . . . . b . 
+            . c a a a a c . . . . b b b b b . . 
+            . . c c c c . . . . . . . . . . . . 
+            `,img`
+            . . c c c c . . . . . . . . . . . . 
+            . c a a a a c . . . . b b b b . . . 
+            c a a a b b c b b b b . . . . b . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a b b b c b b b b b b b . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a a b b c b b b b . . . . b . . 
+            . c a a a a c . . . . b b b b . . . 
+            . . c c c c . . . . . . . . . . . . 
+            `,img`
+            . . c c c c . . . . . . . . . . . . 
+            . c a a a a c . . . . b b b b . . . 
+            c a a a b b c b b b b . . . . b . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a b b b c b b b b b b b . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a a b b c b b b b . . . . b . . 
+            . c a a a a c . . . . b b b b . . . 
+            . . c c c c . . . . . . . . . . . . 
+            `,img`
+            . . c c c c . . . . . . . . . . . . 
+            . c a a a a c . . . . b b b b b . . 
+            c a a a b b c b b b b . . . . . b . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a b b b c b b b b b b b . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a a b b c b b b b . . . . . b . 
+            . c a a a a c . . . . b b b b b . . 
+            . . c c c c . . . . . . . . . . . . 
+            `,img`
+            . . c c c c . . . . . . . . . . . . 
+            . c a a a a c . . . . b b b b . . . 
+            c a a a b b c b b b b . . . . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a b b b c b b b b b b b . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a a b b c b b b b . . . . . . . 
+            . c a a a a c . . . . b b b b . . . 
+            . . c c c c . . . . . . . . . . . . 
+            `,img`
+            . . c c c c . . . . . . . . . . . . 
+            . c a a a a c . . . . b b b b . . . 
+            c a a a b b c b b b b . . . . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a b b b c b b b b b b b . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a a b b c b b b b . . . . . . . 
+            . c a a a a c . . . . b b b b . . . 
+            . . c c c c . . . . . . . . . . . . 
+            `],
+        100,
+        characterAnimations.rule(Predicate.MovingLeft)
+        )
+        characterAnimations.loopFrames(
+        jelly,
+        [img`
+            . . c c c c c . . 
+            . c a a a a a c . 
+            c a a a a a a a c 
+            c a a b b b a a c 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            . c c c c c c c . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . b . . b . . b . 
+            b . . . b . . . b 
+            b . . . b . . . b 
+            b . . . . . . . b 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            `,img`
+            . . c c c c c . . 
+            . c a a a a a c . 
+            c a a a a a a a c 
+            c a a b b b a a c 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            . c c c c c c c . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . . . . b . 
+            . b . . . . . b . 
+            . . b . . . b . . 
+            . . . . . . . . . 
+            `,img`
+            . . c c c c c . . 
+            . c a a a a a c . 
+            c a a a a a a a c 
+            c a a b b b a a c 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            . c c c c c c c . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . . . . b . 
+            . . b . . . b . . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            `,img`
+            . . c c c c c . . 
+            . c a a a a a c . 
+            c a a a a a a a c 
+            c a a b b b a a c 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            . c c c c c c c . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . . . . b . 
+            . . b . . . b . . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            `,img`
+            . . c c c c c . . 
+            . c a a a a a c . 
+            c a a a a a a a c 
+            c a a b b b a a c 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            . c c c c c c c . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . . . . b . 
+            . b . . . . . b . 
+            . . b . . . b . . 
+            . . . . . . . . . 
+            `,img`
+            . . c c c c c . . 
+            . c a a a a a c . 
+            c a a a a a a a c 
+            c a a b b b a a c 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            . c c c c c c c . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . . . . b . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            `,img`
+            . . c c c c c . . 
+            . c a a a a a c . 
+            c a a a a a a a c 
+            c a a b b b a a c 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            . c c c c c c c . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . . . . b . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            `],
+        100,
+        characterAnimations.rule(Predicate.MovingUp)
+        )
+        characterAnimations.loopFrames(
+        jelly,
+        [img`
+            . . . b b b . . . . . . c c c c . . 
+            . . . . . . b . . . . c a a a a c . 
+            . . . . . . . b b b b c b b a a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . b b b b b b b c b b b a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . . . . b b b b c b b a a a c 
+            . . . . . . b . . . . c a a a a c . 
+            . . . b b b . . . . . . c c c c . . 
+            `,img`
+            . . . . . . . . . . . . c c c c . . 
+            . . b b b b b . . . . c a a a a c . 
+            . b . . . . . b b b b c b b a a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . b b b b b b b c b b b a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . b . . . . . b b b b c b b a a a c 
+            . . b b b b b . . . . c a a a a c . 
+            . . . . . . . . . . . . c c c c . . 
+            `,img`
+            . . . . . . . . . . . . c c c c . . 
+            . . . b b b b . . . . c a a a a c . 
+            . . b . . . . b b b b c b b a a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . b b b b b b b c b b b a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . b . . . . b b b b c b b a a a c 
+            . . . b b b b . . . . c a a a a c . 
+            . . . . . . . . . . . . c c c c . . 
+            `,img`
+            . . . . . . . . . . . . c c c c . . 
+            . . . b b b b . . . . c a a a a c . 
+            . . b . . . . b b b b c b b a a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . b b b b b b b c b b b a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . b . . . . b b b b c b b a a a c 
+            . . . b b b b . . . . c a a a a c . 
+            . . . . . . . . . . . . c c c c . . 
+            `,img`
+            . . . . . . . . . . . . c c c c . . 
+            . . b b b b b . . . . c a a a a c . 
+            . b . . . . . b b b b c b b a a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . b b b b b b b c b b b a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . b . . . . . b b b b c b b a a a c 
+            . . b b b b b . . . . c a a a a c . 
+            . . . . . . . . . . . . c c c c . . 
+            `,img`
+            . . . . . . . . . . . . c c c c . . 
+            . . . b b b b . . . . c a a a a c . 
+            . . . . . . . b b b b c b b a a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . b b b b b b b c b b b a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . . . . b b b b c b b a a a c 
+            . . . b b b b . . . . c a a a a c . 
+            . . . . . . . . . . . . c c c c . . 
+            `,img`
+            . . . . . . . . . . . . c c c c . . 
+            . . . b b b b . . . . c a a a a c . 
+            . . . . . . . b b b b c b b a a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . b b b b b b b c b b b a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . . . . b b b b c b b a a a c 
+            . . . b b b b . . . . c a a a a c . 
+            . . . . . . . . . . . . c c c c . . 
+            `],
+        100,
+        characterAnimations.rule(Predicate.MovingRight)
+        )
+        characterAnimations.loopFrames(
+        jelly,
+        [img`
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            b . . . . . . . b 
+            b . . . b . . . b 
+            b . . . b . . . b 
+            . b . . b . . b . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . c c c c c c c . 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            c a a b b b a a c 
+            c a a a a a a a c 
+            . c a a a a a c . 
+            . . c c c c c . . 
+            `,img`
+            . . . . . . . . . 
+            . . b . . . b . . 
+            . b . . . . . b . 
+            . b . . . . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . c c c c c c c . 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            c a a b b b a a c 
+            c a a a a a a a c 
+            . c a a a a a c . 
+            . . c c c c c . . 
+            `,img`
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . . b . . . b . . 
+            . b . . . . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . c c c c c c c . 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            c a a b b b a a c 
+            c a a a a a a a c 
+            . c a a a a a c . 
+            . . c c c c c . . 
+            `,img`
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . . b . . . b . . 
+            . b . . . . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . c c c c c c c . 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            c a a b b b a a c 
+            c a a a a a a a c 
+            . c a a a a a c . 
+            . . c c c c c . . 
+            `,img`
+            . . . . . . . . . 
+            . . b . . . b . . 
+            . b . . . . . b . 
+            . b . . . . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . c c c c c c c . 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            c a a b b b a a c 
+            c a a a a a a a c 
+            . c a a a a a c . 
+            . . c c c c c . . 
+            `,img`
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . b . . . . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . c c c c c c c . 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            c a a b b b a a c 
+            c a a a a a a a c 
+            . c a a a a a c . 
+            . . c c c c c . . 
+            `,img`
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . b . . . . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . c c c c c c c . 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            c a a b b b a a c 
+            c a a a a a a a c 
+            . c a a a a a c . 
+            . . c c c c c . . 
+            `],
+        100,
+        characterAnimations.rule(Predicate.MovingDown)
+        )
+        jelly.setFlag(SpriteFlag.GhostThroughWalls, true)
     }
 })
 controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
@@ -782,6 +1213,7 @@ function load_map (map: number) {
     )
     blockSettings.writeNumber("saveData", map)
     if (map == 0) {
+        info.setLife(5)
         tiles.setCurrentTilemap(tilemap`level1`)
         tiles.placeOnRandomTile(hero, assets.tile`myTile20`)
         tiles.setTileAt(tiles.getTileLocation(2, 8), assets.tile`myTile19`)
@@ -830,301 +1262,303 @@ function load_map (map: number) {
             ..........................................
             `)
         game.setDialogTextColor(1)
-        game.setDialogCursor(img`
-            1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
-            1 6 6 6 f f f 2 2 f f f 6 6 6 1 
-            1 6 6 f f f 2 2 2 2 f f f 6 6 1 
-            1 6 f f f e e e e e e f f f 6 1 
-            1 6 f f e 2 2 2 2 2 2 e e f 6 1 
-            1 6 f e 2 f f f f f f 2 e f 6 1 
-            1 6 f f f f e e e e f f f f 6 1 
-            1 f f e f b f 4 4 f b f e f f 1 
-            1 f e e 4 1 f d d f 1 4 e e f 1 
-            1 6 f e e d d d d d d e e f 6 1 
-            1 6 6 f e e 4 4 4 4 e e f 6 6 1 
-            1 6 e 4 f 2 2 2 2 2 2 f 4 e 6 1 
-            1 6 4 d f 2 2 2 2 2 2 f d 4 6 1 
-            1 6 4 4 f 4 4 5 5 4 4 f 4 4 6 1 
-            1 6 6 6 6 f f f f f f 6 6 6 6 1 
-            1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
-            `)
-        game.showLongText("This is it..", DialogLayout.Bottom)
-        game.setDialogCursor(img`
-            1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
-            1 6 6 6 f f f 2 2 f f f 6 6 6 1 
-            1 6 6 f f f 2 2 2 2 f f f 6 6 1 
-            1 6 f f f e e e e e e f f f 6 1 
-            1 6 f f e 2 2 2 2 2 2 e e f 6 1 
-            1 6 f e 2 f f f f f f 2 e f 6 1 
-            1 6 f f f f e e e e f f f f 6 1 
-            1 f f e f b f 4 4 a f f e f f 1 
-            1 f e e 4 1 f d d 1 f 4 e e f 1 
-            1 6 f e e d d d d d d e e f 6 1 
-            1 6 6 f e e 4 4 4 4 e e f 6 6 1 
-            1 6 e 4 f 2 2 2 2 2 2 f 4 e 6 1 
-            1 6 4 d f 2 2 2 2 2 2 f d 4 6 1 
-            1 6 4 4 f 4 4 5 5 4 4 f 4 4 6 1 
-            1 6 6 6 6 f f f f f f 6 6 6 6 1 
-            1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
-            `)
-        game.showLongText("The Cave of Null.", DialogLayout.Bottom)
-        game.setDialogCursor(img`
-            1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
-            1 6 6 6 f f f 2 2 f f f 6 6 6 1 
-            1 6 6 f f f 2 2 2 2 f f f 6 6 1 
-            1 6 f f f e e e e e e f f f 6 1 
-            1 6 f f e 2 2 2 2 2 2 e e f 6 1 
-            1 6 f e 2 f f f f f f 2 e f 6 1 
-            1 6 f f f f e e e e f f f f 6 1 
-            1 f f e f b f 4 4 f b f e f f 1 
-            1 f e e 4 1 f d d f 1 4 e e f 1 
-            1 6 f e e d d d d d d e e f 6 1 
-            1 1 1 1 e e 4 4 4 4 e e 1 1 1 1 
-            1 c c c 1 1 1 2 2 1 1 1 c c c 1 
-            1 c c c c c c 1 1 c c c c c c 1 
-            1 c c c c c b c c b c c c c c 1 
-            1 c c c c c b c c b c c c c c 1 
-            1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
-            `)
-        game.showLongText("Let's see what the Explorer's Manual has to say about this place...", DialogLayout.Bottom)
-        game.setDialogFrame(img`
-            eeeeee...eeeee.eeeeeeeeee....eeeeeeeeeee..
-            eddddde.edddddeddddddddddeeeedddddddddde..
-            eddddddeddddddddddddddddddddddddddddddde..
-            edddddddddddddddddddddddddddddddddddddde..
-            edddddddddddddddddddddddddddddddddddddde..
-            edddddddddddddddddddddddddddddddddddddde..
-            edddddddddddddddddddddddddddddddddddddde..
-            eddddddddddddddddddddddddddddddddddddde...
-            edddddddddddddddddddddddddddddddddddddde..
-            edddddddddddddddddddddddddddddddddddddde..
-            edddddddddddddddddddddddddddddddddddddde..
-            .eddddddddddddddddddddddddddddddddddddde..
-            edddddddddddddddddddddddddddddddddddddde..
-            edddddddddddddddddddddddddddddddddddddde..
-            eddddddddddddddddddddddddddddddddddddde...
-            edddddddddddddddddddddddddddddddddddddde..
-            edddddddddddddddddddddddddddddddddddddde..
-            edddddddddddddddddddddddddddddddddddddde..
-            edddddddddddddddddddddddddddddddddddddde..
-            edddddddddddddddddddddddddddddddddddddde..
-            edddddddddddddddddddddddddddddddddddddde..
-            edddddddddddddddddddddddddddddddddddddde..
-            eddddddddddddddddddddddddddddddddddddde...
-            eedddddddddddddddddddddddddddddddddddde...
-            ..eddddddddddddddddddddddddddddddddddde...
-            .eddddddddddddddddddddddddddddddddddddde..
-            edddddddddddddddddddddddddddddddddddddde..
-            edddddddddddddddddddddddddddddddddddddde..
-            edddddddddddddddddddddddddddddddddddddde..
-            edddddddddddddddddddddddddddddddddddddee..
-            edddddddddddddddddddddddddddddddddddde....
-            edddddddddddddddddddddddddddddddddddde....
-            edddddddddddddddddddddddddddddddddddddee..
-            .eddddddddddddddddddddddddddddddddddddde..
-            .eddddddddddddddddddddddddddddddddddddde..
-            ..edddddddddddddddddddddddddddddddddddde..
-            .edddddddddddddddddddddddddddddeddddddde..
-            edddddddddeeeddddddddddddddddde.edddddde..
-            edddddddde...eddddddddddddeddde..eddddde..
-            eeeeeeeee.....eeeeeeeeeeee.eee...eeeeeee..
-            ..........................................
-            ..........................................
-            `)
-        game.setDialogTextColor(15)
-        game.setDialogCursor(img`
-            1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
-            1 6 6 6 f f f 2 2 f f f 6 6 6 1 
-            1 6 6 f f f 2 2 2 2 f f f 6 6 1 
-            1 6 f f f e e e e e e f f f 6 1 
-            1 6 f f e 2 2 2 2 2 2 e e f 6 1 
-            1 6 f e 2 f f f f f f 2 e f 6 1 
-            1 6 f f f f e e e e f f f f 6 1 
-            1 f f e f f b 4 4 f b f e f f 1 
-            1 f e e 4 f 1 d d f 1 4 e e f 1 
-            1 6 f e e d d d d d d e e f 6 1 
-            1 1 1 1 e e 4 4 4 4 e e 1 1 1 1 
-            1 c c c 1 1 1 2 2 1 1 1 c c c 1 
-            1 c c c c c c 1 1 c c c c c c 1 
-            1 c c c c c b c c b c c c c c 1 
-            1 c c c c c b c c b c c c c c 1 
-            1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
-            `)
-        game.showLongText("Tips: Use the Arrow Keys or the D-Pad to move and press A to swing your sword. Make sure you aim correctly when attacking enemies.", DialogLayout.Center)
-        game.setDialogFrame(img`
-            1111111111111111111111111111111111111111..
-            1f1ffffffffffffffffffffffffffffffffff1f1..
-            111ffffffffffffffffffffffffffffffffff111..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            111ffffffffffffffffffffffffffffffffff111..
-            1f1ffffffffffffffffffffffffffffffffff1f1..
-            1111111111111111111111111111111111111111..
-            ..........................................
-            ..........................................
-            `)
-        game.setDialogTextColor(1)
-        game.showLongText("The next Page Seems to be faded...", DialogLayout.Bottom)
-        game.setDialogFrame(img`
-            eeeeee...eeeee.eeeeeeeeee....eeeeeeeeeee..
-            eddddde.edddddeddddddddddeeeedddddddddde..
-            eddddddeddddddddddddddddddddddddddddddde..
-            edddddddddddddddddddddddddddddddddddddde..
-            edddddddddddddddddddddddddddddddddddddde..
-            edddddddddddddddddddddddddddddddddddddde..
-            edddddddddddddddddddddddddddddddddddddde..
-            eddddddddddddddddddddddddddddddddddddde...
-            edddddddddddddddddddddddddddddddddddddde..
-            edddddddddddddddddddddddddddddddddddddde..
-            edddddddddddddddddddddddddddddddddddddde..
-            .eddddddddddddddddddddddddddddddddddddde..
-            edddddddddddddddddddddddddddddddddddddde..
-            edddddddddddddddddddddddddddddddddddddde..
-            eddddddddddddddddddddddddddddddddddddde...
-            edddddddddddddddddddddddddddddddddddddde..
-            edddddddddddddddddddddddddddddddddddddde..
-            edddddddddddddddddddddddddddddddddddddde..
-            edddddddddddddddddddddddddddddddddddddde..
-            edddddddddddddddddddddddddddddddddddddde..
-            edddddddddddddddddddddddddddddddddddddde..
-            edddddddddddddddddddddddddddddddddddddde..
-            eddddddddddddddddddddddddddddddddddddde...
-            eedddddddddddddddddddddddddddddddddddde...
-            ..eddddddddddddddddddddddddddddddddddde...
-            .eddddddddddddddddddddddddddddddddddddde..
-            edddddddddddddddddddddddddddddddddddddde..
-            edddddddddddddddddddddddddddddddddddddde..
-            edddddddddddddddddddddddddddddddddddddde..
-            edddddddddddddddddddddddddddddddddddddee..
-            edddddddddddddddddddddddddddddddddddde....
-            edddddddddddddddddddddddddddddddddddde....
-            edddddddddddddddddddddddddddddddddddddee..
-            .eddddddddddddddddddddddddddddddddddddde..
-            .eddddddddddddddddddddddddddddddddddddde..
-            ..edddddddddddddddddddddddddddddddddddde..
-            .edddddddddddddddddddddddddddddeddddddde..
-            edddddddddeeeddddddddddddddddde.edddddde..
-            edddddddde...eddddddddddddeddde..eddddde..
-            eeeeeeeee.....eeeeeeeeeeee.eee...eeeeeee..
-            ..........................................
-            ..........................................
-            `)
-        game.setDialogCursor(img`
-            1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
-            1 6 6 6 f f f 2 2 f f f 6 6 6 1 
-            1 6 6 f f f 2 2 2 2 f f f 6 6 1 
-            1 6 f f f e e e e e e f f f 6 1 
-            1 6 f f e 2 2 2 2 2 2 e e f 6 1 
-            1 6 f e 2 f f f f f f 2 e f 6 1 
-            1 6 f f f f e e e e f f f f 6 1 
-            1 f f e f b f 4 4 b f f e f f 1 
-            1 f e e 4 1 f d d 1 f 4 e e f 1 
-            1 6 f e e d d d d d d e e f 6 1 
-            1 1 1 1 e e 4 4 4 4 e e 1 1 1 1 
-            1 c c c 1 1 1 2 2 1 1 1 c c c 1 
-            1 c c c c c c 1 1 c c c c c c 1 
-            1 c c c c c b c c b c c c c c 1 
-            1 c c c c c b c c b c c c c c 1 
-            1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
-            `)
-        game.setDialogTextColor(15)
-        game.showLongText("The Cave of Null is a pl..e m.ny pe..le ..v. t.ie. t. e..l.r., but l.t..e h..e s..vi..d. .t .h. .ee.... p..nt l.v.. N..l, a cre.t.r. who c.n n..l.f. a.y b.i..", DialogLayout.Center)
-        game.setDialogFrame(img`
-            1111111111111111111111111111111111111111..
-            1f1ffffffffffffffffffffffffffffffffff1f1..
-            111ffffffffffffffffffffffffffffffffff111..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            1ffffffffffffffffffffffffffffffffffffff1..
-            111ffffffffffffffffffffffffffffffffff111..
-            1f1ffffffffffffffffffffffffffffffffff1f1..
-            1111111111111111111111111111111111111111..
-            ..........................................
-            ..........................................
-            `)
-        game.setDialogTextColor(1)
-        game.setDialogCursor(img`
-            1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
-            1 6 6 6 f f f 2 2 f f f 6 6 6 1 
-            1 6 6 f f f 2 2 2 2 f f f 6 6 1 
-            1 6 f f f e e e e e e f f f 6 1 
-            1 6 f f e 2 2 2 2 2 2 e e f 6 1 
-            1 6 f e 2 f f f f f f 2 e f 6 1 
-            1 6 f f f f e e e e f f f f 6 1 
-            1 f f e f b f 4 4 f b f e f f 1 
-            1 f e e 4 1 f d d f 1 4 e e f 1 
-            1 6 f e e d d d d d d e e f 6 1 
-            1 6 6 f e e 4 4 4 4 e e f 6 6 1 
-            1 6 e 4 f 2 2 2 2 2 2 f 4 e 6 1 
-            1 6 4 d f 2 2 2 2 2 2 f d 4 6 1 
-            1 6 4 4 f 4 4 5 5 4 4 f 4 4 6 1 
-            1 6 6 6 6 f f f f f f 6 6 6 6 1 
-            1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
-            `)
-        game.showLongText("Strange...", DialogLayout.Bottom)
+        if (skipDialougue == "OFF") {
+            game.setDialogCursor(img`
+                1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+                1 6 6 6 f f f 2 2 f f f 6 6 6 1 
+                1 6 6 f f f 2 2 2 2 f f f 6 6 1 
+                1 6 f f f e e e e e e f f f 6 1 
+                1 6 f f e 2 2 2 2 2 2 e e f 6 1 
+                1 6 f e 2 f f f f f f 2 e f 6 1 
+                1 6 f f f f e e e e f f f f 6 1 
+                1 f f e f b f 4 4 f b f e f f 1 
+                1 f e e 4 1 f d d f 1 4 e e f 1 
+                1 6 f e e d d d d d d e e f 6 1 
+                1 6 6 f e e 4 4 4 4 e e f 6 6 1 
+                1 6 e 4 f 2 2 2 2 2 2 f 4 e 6 1 
+                1 6 4 d f 2 2 2 2 2 2 f d 4 6 1 
+                1 6 4 4 f 4 4 5 5 4 4 f 4 4 6 1 
+                1 6 6 6 6 f f f f f f 6 6 6 6 1 
+                1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+                `)
+            game.showLongText("This is it..", DialogLayout.Bottom)
+            game.setDialogCursor(img`
+                1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+                1 6 6 6 f f f 2 2 f f f 6 6 6 1 
+                1 6 6 f f f 2 2 2 2 f f f 6 6 1 
+                1 6 f f f e e e e e e f f f 6 1 
+                1 6 f f e 2 2 2 2 2 2 e e f 6 1 
+                1 6 f e 2 f f f f f f 2 e f 6 1 
+                1 6 f f f f e e e e f f f f 6 1 
+                1 f f e f b f 4 4 a f f e f f 1 
+                1 f e e 4 1 f d d 1 f 4 e e f 1 
+                1 6 f e e d d d d d d e e f 6 1 
+                1 6 6 f e e 4 4 4 4 e e f 6 6 1 
+                1 6 e 4 f 2 2 2 2 2 2 f 4 e 6 1 
+                1 6 4 d f 2 2 2 2 2 2 f d 4 6 1 
+                1 6 4 4 f 4 4 5 5 4 4 f 4 4 6 1 
+                1 6 6 6 6 f f f f f f 6 6 6 6 1 
+                1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+                `)
+            game.showLongText("The Cave of Null.", DialogLayout.Bottom)
+            game.setDialogCursor(img`
+                1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+                1 6 6 6 f f f 2 2 f f f 6 6 6 1 
+                1 6 6 f f f 2 2 2 2 f f f 6 6 1 
+                1 6 f f f e e e e e e f f f 6 1 
+                1 6 f f e 2 2 2 2 2 2 e e f 6 1 
+                1 6 f e 2 f f f f f f 2 e f 6 1 
+                1 6 f f f f e e e e f f f f 6 1 
+                1 f f e f b f 4 4 f b f e f f 1 
+                1 f e e 4 1 f d d f 1 4 e e f 1 
+                1 6 f e e d d d d d d e e f 6 1 
+                1 1 1 1 e e 4 4 4 4 e e 1 1 1 1 
+                1 c c c 1 1 1 2 2 1 1 1 c c c 1 
+                1 c c c c c c 1 1 c c c c c c 1 
+                1 c c c c c b c c b c c c c c 1 
+                1 c c c c c b c c b c c c c c 1 
+                1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+                `)
+            game.showLongText("Let's see what the Explorer's Manual has to say about this place...", DialogLayout.Bottom)
+            game.setDialogFrame(img`
+                eeeeee...eeeee.eeeeeeeeee....eeeeeeeeeee..
+                eddddde.edddddeddddddddddeeeedddddddddde..
+                eddddddeddddddddddddddddddddddddddddddde..
+                edddddddddddddddddddddddddddddddddddddde..
+                edddddddddddddddddddddddddddddddddddddde..
+                edddddddddddddddddddddddddddddddddddddde..
+                edddddddddddddddddddddddddddddddddddddde..
+                eddddddddddddddddddddddddddddddddddddde...
+                edddddddddddddddddddddddddddddddddddddde..
+                edddddddddddddddddddddddddddddddddddddde..
+                edddddddddddddddddddddddddddddddddddddde..
+                .eddddddddddddddddddddddddddddddddddddde..
+                edddddddddddddddddddddddddddddddddddddde..
+                edddddddddddddddddddddddddddddddddddddde..
+                eddddddddddddddddddddddddddddddddddddde...
+                edddddddddddddddddddddddddddddddddddddde..
+                edddddddddddddddddddddddddddddddddddddde..
+                edddddddddddddddddddddddddddddddddddddde..
+                edddddddddddddddddddddddddddddddddddddde..
+                edddddddddddddddddddddddddddddddddddddde..
+                edddddddddddddddddddddddddddddddddddddde..
+                edddddddddddddddddddddddddddddddddddddde..
+                eddddddddddddddddddddddddddddddddddddde...
+                eedddddddddddddddddddddddddddddddddddde...
+                ..eddddddddddddddddddddddddddddddddddde...
+                .eddddddddddddddddddddddddddddddddddddde..
+                edddddddddddddddddddddddddddddddddddddde..
+                edddddddddddddddddddddddddddddddddddddde..
+                edddddddddddddddddddddddddddddddddddddde..
+                edddddddddddddddddddddddddddddddddddddee..
+                edddddddddddddddddddddddddddddddddddde....
+                edddddddddddddddddddddddddddddddddddde....
+                edddddddddddddddddddddddddddddddddddddee..
+                .eddddddddddddddddddddddddddddddddddddde..
+                .eddddddddddddddddddddddddddddddddddddde..
+                ..edddddddddddddddddddddddddddddddddddde..
+                .edddddddddddddddddddddddddddddeddddddde..
+                edddddddddeeeddddddddddddddddde.edddddde..
+                edddddddde...eddddddddddddeddde..eddddde..
+                eeeeeeeee.....eeeeeeeeeeee.eee...eeeeeee..
+                ..........................................
+                ..........................................
+                `)
+            game.setDialogTextColor(15)
+            game.setDialogCursor(img`
+                1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+                1 6 6 6 f f f 2 2 f f f 6 6 6 1 
+                1 6 6 f f f 2 2 2 2 f f f 6 6 1 
+                1 6 f f f e e e e e e f f f 6 1 
+                1 6 f f e 2 2 2 2 2 2 e e f 6 1 
+                1 6 f e 2 f f f f f f 2 e f 6 1 
+                1 6 f f f f e e e e f f f f 6 1 
+                1 f f e f f b 4 4 f b f e f f 1 
+                1 f e e 4 f 1 d d f 1 4 e e f 1 
+                1 6 f e e d d d d d d e e f 6 1 
+                1 1 1 1 e e 4 4 4 4 e e 1 1 1 1 
+                1 c c c 1 1 1 2 2 1 1 1 c c c 1 
+                1 c c c c c c 1 1 c c c c c c 1 
+                1 c c c c c b c c b c c c c c 1 
+                1 c c c c c b c c b c c c c c 1 
+                1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+                `)
+            game.showLongText("Tips: Use the Arrow Keys or the D-Pad to move and press A to swing your sword. Make sure you aim correctly when attacking enemies.", DialogLayout.Center)
+            game.setDialogFrame(img`
+                1111111111111111111111111111111111111111..
+                1f1ffffffffffffffffffffffffffffffffff1f1..
+                111ffffffffffffffffffffffffffffffffff111..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                111ffffffffffffffffffffffffffffffffff111..
+                1f1ffffffffffffffffffffffffffffffffff1f1..
+                1111111111111111111111111111111111111111..
+                ..........................................
+                ..........................................
+                `)
+            game.setDialogTextColor(1)
+            game.showLongText("The next Page Seems to be faded...", DialogLayout.Bottom)
+            game.setDialogFrame(img`
+                eeeeee...eeeee.eeeeeeeeee....eeeeeeeeeee..
+                eddddde.edddddeddddddddddeeeedddddddddde..
+                eddddddeddddddddddddddddddddddddddddddde..
+                edddddddddddddddddddddddddddddddddddddde..
+                edddddddddddddddddddddddddddddddddddddde..
+                edddddddddddddddddddddddddddddddddddddde..
+                edddddddddddddddddddddddddddddddddddddde..
+                eddddddddddddddddddddddddddddddddddddde...
+                edddddddddddddddddddddddddddddddddddddde..
+                edddddddddddddddddddddddddddddddddddddde..
+                edddddddddddddddddddddddddddddddddddddde..
+                .eddddddddddddddddddddddddddddddddddddde..
+                edddddddddddddddddddddddddddddddddddddde..
+                edddddddddddddddddddddddddddddddddddddde..
+                eddddddddddddddddddddddddddddddddddddde...
+                edddddddddddddddddddddddddddddddddddddde..
+                edddddddddddddddddddddddddddddddddddddde..
+                edddddddddddddddddddddddddddddddddddddde..
+                edddddddddddddddddddddddddddddddddddddde..
+                edddddddddddddddddddddddddddddddddddddde..
+                edddddddddddddddddddddddddddddddddddddde..
+                edddddddddddddddddddddddddddddddddddddde..
+                eddddddddddddddddddddddddddddddddddddde...
+                eedddddddddddddddddddddddddddddddddddde...
+                ..eddddddddddddddddddddddddddddddddddde...
+                .eddddddddddddddddddddddddddddddddddddde..
+                edddddddddddddddddddddddddddddddddddddde..
+                edddddddddddddddddddddddddddddddddddddde..
+                edddddddddddddddddddddddddddddddddddddde..
+                edddddddddddddddddddddddddddddddddddddee..
+                edddddddddddddddddddddddddddddddddddde....
+                edddddddddddddddddddddddddddddddddddde....
+                edddddddddddddddddddddddddddddddddddddee..
+                .eddddddddddddddddddddddddddddddddddddde..
+                .eddddddddddddddddddddddddddddddddddddde..
+                ..edddddddddddddddddddddddddddddddddddde..
+                .edddddddddddddddddddddddddddddeddddddde..
+                edddddddddeeeddddddddddddddddde.edddddde..
+                edddddddde...eddddddddddddeddde..eddddde..
+                eeeeeeeee.....eeeeeeeeeeee.eee...eeeeeee..
+                ..........................................
+                ..........................................
+                `)
+            game.setDialogCursor(img`
+                1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+                1 6 6 6 f f f 2 2 f f f 6 6 6 1 
+                1 6 6 f f f 2 2 2 2 f f f 6 6 1 
+                1 6 f f f e e e e e e f f f 6 1 
+                1 6 f f e 2 2 2 2 2 2 e e f 6 1 
+                1 6 f e 2 f f f f f f 2 e f 6 1 
+                1 6 f f f f e e e e f f f f 6 1 
+                1 f f e f b f 4 4 b f f e f f 1 
+                1 f e e 4 1 f d d 1 f 4 e e f 1 
+                1 6 f e e d d d d d d e e f 6 1 
+                1 1 1 1 e e 4 4 4 4 e e 1 1 1 1 
+                1 c c c 1 1 1 2 2 1 1 1 c c c 1 
+                1 c c c c c c 1 1 c c c c c c 1 
+                1 c c c c c b c c b c c c c c 1 
+                1 c c c c c b c c b c c c c c 1 
+                1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+                `)
+            game.setDialogTextColor(15)
+            game.showLongText("The Cave of Null is a pl..e m.ny pe..le ..v. t.ie. t. e..l.r., but l.t..e h..e s..vi..d. .t .h. .ee.... p..nt l.v.. N..l, a cre.t.r. who c.n n..l.f. a.y b.i..", DialogLayout.Center)
+            game.setDialogFrame(img`
+                1111111111111111111111111111111111111111..
+                1f1ffffffffffffffffffffffffffffffffff1f1..
+                111ffffffffffffffffffffffffffffffffff111..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                1ffffffffffffffffffffffffffffffffffffff1..
+                111ffffffffffffffffffffffffffffffffff111..
+                1f1ffffffffffffffffffffffffffffffffff1f1..
+                1111111111111111111111111111111111111111..
+                ..........................................
+                ..........................................
+                `)
+            game.setDialogTextColor(1)
+            game.setDialogCursor(img`
+                1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+                1 6 6 6 f f f 2 2 f f f 6 6 6 1 
+                1 6 6 f f f 2 2 2 2 f f f 6 6 1 
+                1 6 f f f e e e e e e f f f 6 1 
+                1 6 f f e 2 2 2 2 2 2 e e f 6 1 
+                1 6 f e 2 f f f f f f 2 e f 6 1 
+                1 6 f f f f e e e e f f f f 6 1 
+                1 f f e f b f 4 4 f b f e f f 1 
+                1 f e e 4 1 f d d f 1 4 e e f 1 
+                1 6 f e e d d d d d d e e f 6 1 
+                1 6 6 f e e 4 4 4 4 e e f 6 6 1 
+                1 6 e 4 f 2 2 2 2 2 2 f 4 e 6 1 
+                1 6 4 d f 2 2 2 2 2 2 f d 4 6 1 
+                1 6 4 4 f 4 4 5 5 4 4 f 4 4 6 1 
+                1 6 6 6 6 f f f f f f 6 6 6 6 1 
+                1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+                `)
+            game.showLongText("Strange...", DialogLayout.Bottom)
+        }
     }
 }
 let bossbar: StatusBarSprite = null
@@ -1137,13 +1571,14 @@ let jelly: Sprite = null
 let PlayingGame = 0
 let BossTime = 0
 let debug_stats = ""
+let skipDialougue = ""
 color.setColor(11, color.rgb(221, 152, 210))
-let skipDialougue = "OFF"
+skipDialougue = "OFF"
 debug_stats = "OFF"
 BossTime = 0
 PlayingGame = 0
-music.setVolume(38)
-music.play(music.createSong(hex`0078000408040400001c00010a006400f4016400000400000000000000000000000000050000043c0024002800012728002c0001242c003000012034003800012738003c00012064006800012768006c0001246c007000011d74007800012478007c00011d03001c0001dc00690000045e01000400000000000000000000056400010400036e0000000400012408000c00012710001400012a1400180001271c00200002252924002800012a28002c0001272c003000012434003800012a38003c00012440004400012448004c00012750005400012a5400580001275c00600002292c64006800012a68006c0001276c007000012007001c00020a006400f401640000040000000000000000000000000000000003c00000000400011204000800010f08000c00010c0c001000011210001400010f14001800010c18001c0001121c002000010f20002400010c24002800011428002c0001112c003000010d30003400011434003800011138003c00010d3c004000011440004400011144004800010d48004c0001124c005000010f50005400010c54005800011258005c00010f5c006000010c60006400011464006800011168006c00010d6c007000011470007400011174007800010d78007c0001147c008000011109010e02026400000403780000040a000301000000640001c80000040100000000640001640000040100000000fa0004af00000401c80000040a00019600000414000501006400140005010000002c0104dc00000401fa0000040a0001c8000004140005d0076400140005d0070000c800029001f40105c201f4010a0005900114001400039001000005c201f4010500058403050032000584030000fa00049001000005c201f4010500058403c80032000584030500640005840300009001049001000005c201f4010500058403c80064000584030500c8000584030000f40105ac0d000404a00f00000a0004ac0d2003010004a00f0000280004ac0d9001010004a00f0000280002d00700040408070f0064000408070000c80003c800c8000e7d00c80019000e64000f0032000e78000000fa00032c01c8000ee100c80019000ec8000f0032000edc000000fa0003f401c8000ea901c80019000e90010f0032000ea4010000fa0001c8000004014b000000c800012c01000401c8000000c8000190010004012c010000c80002c800000404c8000f0064000496000000c80002c2010004045e010f006400042c010000640002c409000404c4096400960004f6090000f40102b80b000404b80b64002c0104f40b0000f401022003000004200300040a000420030000ea01029001000004900100040a000490010000900102d007000410d0076400960010d0070000c80060000000010001060400050001060600070001060800090001060c000d0001061000110001061400150001061c001d0001074000410001064400450001064600470001064800490001064c004d0001065000510001065400550001065c005d000107`), music.PlaybackMode.LoopingInBackground)
+music.setVolume(50)
+music.play(music.createSong(hex`005a000408060400001c00010a006400f401640000040000000000000000000000000005000004480024002800012728002c0001242c003000012034003800012738003c00012064006800012768006c0001246c007000011d74007800012478007c00011db800b9000125bc00bd00012903001c0001dc00690000045e0100040000000000000000000005640001040003ab0000000400012408000c00012710001400012a1400180001271c00200002252924002800012a28002c0001272c003000012434003800012a38003c00012440004400012448004c00012750005400012a5400580001275c00600002292c64006800012a68006c0001276c007000012080008400012088008c0001249000940001279400980001249c00a00002292ca400a800012aa800ac000127ac00b8000120b800bc000129bc00c000012507001c00020a006400f401640000040000000000000000000000000000000003210100000400011204000800010f08000c00010c0c001000011210001400010f14001800010c18001c0001121c002000010f20002400010c24002800011428002c0001112c003000010d30003400011434003800011138003c00010d3c004000011440004400011144004800010d48004c0001124c005000010f50005400010c54005800011258005c00010f5c006000010c60006400011464006800011168006c00010d6c007000011470007400011174007800010d78007c0001147c008000011180008400010d84008800011288008c00010f8c009000010c90009400011294009800010f98009c00010c9c00a0000112a000a400010fa400a800020c14a800ac000111ac00b000010db000b4000114b400b8000111b800bc00010dbc00c000011409010e02026400000403780000040a000301000000640001c80000040100000000640001640000040100000000fa0004af00000401c80000040a00019600000414000501006400140005010000002c0104dc00000401fa0000040a0001c8000004140005d0076400140005d0070000c800029001f40105c201f4010a0005900114001400039001000005c201f4010500058403050032000584030000fa00049001000005c201f4010500058403c80032000584030500640005840300009001049001000005c201f4010500058403c80064000584030500c8000584030000f40105ac0d000404a00f00000a0004ac0d2003010004a00f0000280004ac0d9001010004a00f0000280002d00700040408070f0064000408070000c80003c800c8000e7d00c80019000e64000f0032000e78000000fa00032c01c8000ee100c80019000ec8000f0032000edc000000fa0003f401c8000ea901c80019000e90010f0032000ea4010000fa0001c8000004014b000000c800012c01000401c8000000c8000190010004012c010000c80002c800000404c8000f0064000496000000c80002c2010004045e010f006400042c010000640002c409000404c4096400960004f6090000f40102b80b000404b80b64002c0104f40b0000f401022003000004200300040a000420030000ea01029001000004900100040a000490010000900102d007000410d0076400960010d0070000c80090000000010001060400050001060600070001060800090001060c000d0001061000110001061400150001061c001d0001074000410001064400450001064600470001064800490001064c004d0001065000510001065400550001065c005d0001078000810001068400850001068600870001068800890001068c008d0001069000910001069400950001069c009d000107`), music.PlaybackMode.LoopingInBackground)
 while (!(story.checkLastAnswer("New Game")) && !(story.checkLastAnswer("Continue"))) {
     scene.setBackgroundImage(img`
         8888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888
@@ -1308,6 +1743,9 @@ if (story.checkLastAnswer("New Game")) {
     music.stopAllSounds()
     load_map(blockSettings.readNumber("saveData"))
 }
+forever(function () {
+    blockSettings.writeNumber("life", info.life())
+})
 forever(function () {
     if (debug_stats == "ON") {
         hero.sayText("D=" + dir + " A=" + IsAttacking, 500, false)
