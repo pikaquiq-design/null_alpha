@@ -3,10 +3,944 @@ namespace SpriteKind {
     export const noclip = SpriteKind.create()
     export const boss = SpriteKind.create()
     export const UI = SpriteKind.create()
+    export const Weak_Eneny = SpriteKind.create()
 }
 function start_boss () {
 	
 }
+sprites.onOverlap(SpriteKind.Enemy, SpriteKind.PlayerAttack, function (sprite, otherSprite) {
+    if (dir == 0 && sprite.x < otherSprite.x) {
+        sprite.follow(otherSprite, 0)
+        characterAnimations.setCharacterAnimationsEnabled(sprite, false)
+        sprite.setImage(img`
+            . . . 2 2 2 . . . . . . 2 2 2 2 . . 
+            . . . . . . 2 . . . . 2 2 2 2 2 2 . 
+            . . . . . . . 2 2 2 2 2 2 2 2 2 2 2 
+            . . . . . . . . . . . 2 2 2 2 2 2 2 
+            . . . . 2 2 2 2 2 2 2 2 2 2 2 2 2 2 
+            . . . . . . . . . . . 2 2 2 2 2 2 2 
+            . . . . . . . 2 2 2 2 2 2 2 2 2 2 2 
+            . . . . . . 2 . . . . 2 2 2 2 2 2 . 
+            . . . 2 2 2 . . . . . . 2 2 2 2 . . 
+            `)
+        sprite.vx = -100
+        pause(200)
+        weakJelly = sprites.create(img`
+            . . c c c c . . . . . . b b b . . . 
+            . c a a a a c . . . . b . . . . . . 
+            c a a a b b c b b b b . . . . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a b b b c b b b b b b b . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a a b b c b b b b . . . . . . . 
+            . c a a a a c . . . . b . . . . . . 
+            . . c c c c . . . . . . b b b . . . 
+            `, SpriteKind.Weak_Eneny)
+        weakJelly.setPosition(sprite.x, sprite.y)
+        sprites.destroy(sprite)
+        weakJelly.follow(hero, 35)
+        characterAnimations.loopFrames(
+        weakJelly,
+        [img`
+            . . c c c c . . . . . . b b b . . . 
+            . c a a a a c . . . . b . . . . . . 
+            c a a a b b c b b b b . . . . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a b b b c b b b b b b b . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a a b b c b b b b . . . . . . . 
+            . c a a a a c . . . . b . . . . . . 
+            . . c c c c . . . . . . b b b . . . 
+            `,img`
+            . . c c c c . . . . . . . . . . . . 
+            . c a a a a c . . . . b b b b b . . 
+            c a a a b b c b b b b . . . . . b . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a b b b c b b b b b b b . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a a b b c b b b b . . . . . b . 
+            . c a a a a c . . . . b b b b b . . 
+            . . c c c c . . . . . . . . . . . . 
+            `,img`
+            . . c c c c . . . . . . . . . . . . 
+            . c a a a a c . . . . b b b b . . . 
+            c a a a b b c b b b b . . . . b . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a b b b c b b b b b b b . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a a b b c b b b b . . . . b . . 
+            . c a a a a c . . . . b b b b . . . 
+            . . c c c c . . . . . . . . . . . . 
+            `,img`
+            . . c c c c . . . . . . . . . . . . 
+            . c a a a a c . . . . b b b b . . . 
+            c a a a b b c b b b b . . . . b . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a b b b c b b b b b b b . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a a b b c b b b b . . . . b . . 
+            . c a a a a c . . . . b b b b . . . 
+            . . c c c c . . . . . . . . . . . . 
+            `,img`
+            . . c c c c . . . . . . . . . . . . 
+            . c a a a a c . . . . b b b b b . . 
+            c a a a b b c b b b b . . . . . b . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a b b b c b b b b b b b . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a a b b c b b b b . . . . . b . 
+            . c a a a a c . . . . b b b b b . . 
+            . . c c c c . . . . . . . . . . . . 
+            `,img`
+            . . c c c c . . . . . . . . . . . . 
+            . c a a a a c . . . . b b b b . . . 
+            c a a a b b c b b b b . . . . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a b b b c b b b b b b b . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a a b b c b b b b . . . . . . . 
+            . c a a a a c . . . . b b b b . . . 
+            . . c c c c . . . . . . . . . . . . 
+            `,img`
+            . . c c c c . . . . . . . . . . . . 
+            . c a a a a c . . . . b b b b . . . 
+            c a a a b b c b b b b . . . . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a b b b c b b b b b b b . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a a b b c b b b b . . . . . . . 
+            . c a a a a c . . . . b b b b . . . 
+            . . c c c c . . . . . . . . . . . . 
+            `],
+        100,
+        characterAnimations.rule(Predicate.MovingLeft)
+        )
+        characterAnimations.loopFrames(
+        weakJelly,
+        [img`
+            . . c c c c c . . 
+            . c a a a a a c . 
+            c a a a a a a a c 
+            c a a b b b a a c 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            . c c c c c c c . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . b . . b . . b . 
+            b . . . b . . . b 
+            b . . . b . . . b 
+            b . . . . . . . b 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            `,img`
+            . . c c c c c . . 
+            . c a a a a a c . 
+            c a a a a a a a c 
+            c a a b b b a a c 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            . c c c c c c c . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . . . . b . 
+            . b . . . . . b . 
+            . . b . . . b . . 
+            . . . . . . . . . 
+            `,img`
+            . . c c c c c . . 
+            . c a a a a a c . 
+            c a a a a a a a c 
+            c a a b b b a a c 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            . c c c c c c c . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . . . . b . 
+            . . b . . . b . . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            `,img`
+            . . c c c c c . . 
+            . c a a a a a c . 
+            c a a a a a a a c 
+            c a a b b b a a c 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            . c c c c c c c . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . . . . b . 
+            . . b . . . b . . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            `,img`
+            . . c c c c c . . 
+            . c a a a a a c . 
+            c a a a a a a a c 
+            c a a b b b a a c 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            . c c c c c c c . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . . . . b . 
+            . b . . . . . b . 
+            . . b . . . b . . 
+            . . . . . . . . . 
+            `,img`
+            . . c c c c c . . 
+            . c a a a a a c . 
+            c a a a a a a a c 
+            c a a b b b a a c 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            . c c c c c c c . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . . . . b . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            `,img`
+            . . c c c c c . . 
+            . c a a a a a c . 
+            c a a a a a a a c 
+            c a a b b b a a c 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            . c c c c c c c . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . . . . b . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            `],
+        100,
+        characterAnimations.rule(Predicate.MovingUp)
+        )
+        characterAnimations.loopFrames(
+        weakJelly,
+        [img`
+            . . . b b b . . . . . . c c c c . . 
+            . . . . . . b . . . . c a a a a c . 
+            . . . . . . . b b b b c b b a a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . b b b b b b b c b b b a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . . . . b b b b c b b a a a c 
+            . . . . . . b . . . . c a a a a c . 
+            . . . b b b . . . . . . c c c c . . 
+            `,img`
+            . . . . . . . . . . . . c c c c . . 
+            . . b b b b b . . . . c a a a a c . 
+            . b . . . . . b b b b c b b a a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . b b b b b b b c b b b a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . b . . . . . b b b b c b b a a a c 
+            . . b b b b b . . . . c a a a a c . 
+            . . . . . . . . . . . . c c c c . . 
+            `,img`
+            . . . . . . . . . . . . c c c c . . 
+            . . . b b b b . . . . c a a a a c . 
+            . . b . . . . b b b b c b b a a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . b b b b b b b c b b b a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . b . . . . b b b b c b b a a a c 
+            . . . b b b b . . . . c a a a a c . 
+            . . . . . . . . . . . . c c c c . . 
+            `,img`
+            . . . . . . . . . . . . c c c c . . 
+            . . . b b b b . . . . c a a a a c . 
+            . . b . . . . b b b b c b b a a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . b b b b b b b c b b b a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . b . . . . b b b b c b b a a a c 
+            . . . b b b b . . . . c a a a a c . 
+            . . . . . . . . . . . . c c c c . . 
+            `,img`
+            . . . . . . . . . . . . c c c c . . 
+            . . b b b b b . . . . c a a a a c . 
+            . b . . . . . b b b b c b b a a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . b b b b b b b c b b b a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . b . . . . . b b b b c b b a a a c 
+            . . b b b b b . . . . c a a a a c . 
+            . . . . . . . . . . . . c c c c . . 
+            `,img`
+            . . . . . . . . . . . . c c c c . . 
+            . . . b b b b . . . . c a a a a c . 
+            . . . . . . . b b b b c b b a a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . b b b b b b b c b b b a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . . . . b b b b c b b a a a c 
+            . . . b b b b . . . . c a a a a c . 
+            . . . . . . . . . . . . c c c c . . 
+            `,img`
+            . . . . . . . . . . . . c c c c . . 
+            . . . b b b b . . . . c a a a a c . 
+            . . . . . . . b b b b c b b a a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . b b b b b b b c b b b a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . . . . b b b b c b b a a a c 
+            . . . b b b b . . . . c a a a a c . 
+            . . . . . . . . . . . . c c c c . . 
+            `],
+        100,
+        characterAnimations.rule(Predicate.MovingRight)
+        )
+        characterAnimations.loopFrames(
+        weakJelly,
+        [img`
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            b . . . . . . . b 
+            b . . . b . . . b 
+            b . . . b . . . b 
+            . b . . b . . b . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . c c c c c c c . 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            c a a b b b a a c 
+            c a a a a a a a c 
+            . c a a a a a c . 
+            . . c c c c c . . 
+            `,img`
+            . . . . . . . . . 
+            . . b . . . b . . 
+            . b . . . . . b . 
+            . b . . . . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . c c c c c c c . 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            c a a b b b a a c 
+            c a a a a a a a c 
+            . c a a a a a c . 
+            . . c c c c c . . 
+            `,img`
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . . b . . . b . . 
+            . b . . . . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . c c c c c c c . 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            c a a b b b a a c 
+            c a a a a a a a c 
+            . c a a a a a c . 
+            . . c c c c c . . 
+            `,img`
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . . b . . . b . . 
+            . b . . . . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . c c c c c c c . 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            c a a b b b a a c 
+            c a a a a a a a c 
+            . c a a a a a c . 
+            . . c c c c c . . 
+            `,img`
+            . . . . . . . . . 
+            . . b . . . b . . 
+            . b . . . . . b . 
+            . b . . . . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . c c c c c c c . 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            c a a b b b a a c 
+            c a a a a a a a c 
+            . c a a a a a c . 
+            . . c c c c c . . 
+            `,img`
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . b . . . . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . c c c c c c c . 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            c a a b b b a a c 
+            c a a a a a a a c 
+            . c a a a a a c . 
+            . . c c c c c . . 
+            `,img`
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . b . . . . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . c c c c c c c . 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            c a a b b b a a c 
+            c a a a a a a a c 
+            . c a a a a a c . 
+            . . c c c c c . . 
+            `],
+        100,
+        characterAnimations.rule(Predicate.MovingDown)
+        )
+        weakJelly.setFlag(SpriteFlag.GhostThroughWalls, true)
+    } else if (dir == 1 && sprite.x > otherSprite.x) {
+        sprite.follow(otherSprite, 0)
+        characterAnimations.setCharacterAnimationsEnabled(sprite, false)
+        sprite.setImage(img`
+            . . 2 2 2 2 . . . . . . 2 2 2 . . . 
+            . 2 2 2 2 2 2 . . . . 2 . . . . . . 
+            2 2 2 2 2 2 2 2 2 2 2 . . . . . . . 
+            2 2 2 2 2 2 2 . . . . . . . . . . . 
+            2 2 2 2 2 2 2 2 2 2 2 2 2 2 . . . . 
+            2 2 2 2 2 2 2 . . . . . . . . . . . 
+            2 2 2 2 2 2 2 2 2 2 2 . . . . . . . 
+            . 2 2 2 2 2 2 . . . . 2 . . . . . . 
+            . . 2 2 2 2 . . . . . . 2 2 2 . . . 
+            `)
+        sprite.vx = 100
+        pause(200)
+        weakJelly = sprites.create(img`
+            . . c c c c . . . . . . b b b . . . 
+            . c a a a a c . . . . b . . . . . . 
+            c a a a b b c b b b b . . . . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a b b b c b b b b b b b . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a a b b c b b b b . . . . . . . 
+            . c a a a a c . . . . b . . . . . . 
+            . . c c c c . . . . . . b b b . . . 
+            `, SpriteKind.Weak_Eneny)
+        weakJelly.setPosition(sprite.x, sprite.y)
+        sprites.destroy(sprite)
+        weakJelly.follow(hero, 35)
+        characterAnimations.loopFrames(
+        weakJelly,
+        [img`
+            . . c c c c . . . . . . b b b . . . 
+            . c a a a a c . . . . b . . . . . . 
+            c a a a b b c b b b b . . . . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a b b b c b b b b b b b . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a a b b c b b b b . . . . . . . 
+            . c a a a a c . . . . b . . . . . . 
+            . . c c c c . . . . . . b b b . . . 
+            `,img`
+            . . c c c c . . . . . . . . . . . . 
+            . c a a a a c . . . . b b b b b . . 
+            c a a a b b c b b b b . . . . . b . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a b b b c b b b b b b b . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a a b b c b b b b . . . . . b . 
+            . c a a a a c . . . . b b b b b . . 
+            . . c c c c . . . . . . . . . . . . 
+            `,img`
+            . . c c c c . . . . . . . . . . . . 
+            . c a a a a c . . . . b b b b . . . 
+            c a a a b b c b b b b . . . . b . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a b b b c b b b b b b b . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a a b b c b b b b . . . . b . . 
+            . c a a a a c . . . . b b b b . . . 
+            . . c c c c . . . . . . . . . . . . 
+            `,img`
+            . . c c c c . . . . . . . . . . . . 
+            . c a a a a c . . . . b b b b . . . 
+            c a a a b b c b b b b . . . . b . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a b b b c b b b b b b b . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a a b b c b b b b . . . . b . . 
+            . c a a a a c . . . . b b b b . . . 
+            . . c c c c . . . . . . . . . . . . 
+            `,img`
+            . . c c c c . . . . . . . . . . . . 
+            . c a a a a c . . . . b b b b b . . 
+            c a a a b b c b b b b . . . . . b . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a b b b c b b b b b b b . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a a b b c b b b b . . . . . b . 
+            . c a a a a c . . . . b b b b b . . 
+            . . c c c c . . . . . . . . . . . . 
+            `,img`
+            . . c c c c . . . . . . . . . . . . 
+            . c a a a a c . . . . b b b b . . . 
+            c a a a b b c b b b b . . . . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a b b b c b b b b b b b . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a a b b c b b b b . . . . . . . 
+            . c a a a a c . . . . b b b b . . . 
+            . . c c c c . . . . . . . . . . . . 
+            `,img`
+            . . c c c c . . . . . . . . . . . . 
+            . c a a a a c . . . . b b b b . . . 
+            c a a a b b c b b b b . . . . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a b b b c b b b b b b b . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a a b b c b b b b . . . . . . . 
+            . c a a a a c . . . . b b b b . . . 
+            . . c c c c . . . . . . . . . . . . 
+            `],
+        100,
+        characterAnimations.rule(Predicate.MovingLeft)
+        )
+        characterAnimations.loopFrames(
+        weakJelly,
+        [img`
+            . . c c c c c . . 
+            . c a a a a a c . 
+            c a a a a a a a c 
+            c a a b b b a a c 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            . c c c c c c c . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . b . . b . . b . 
+            b . . . b . . . b 
+            b . . . b . . . b 
+            b . . . . . . . b 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            `,img`
+            . . c c c c c . . 
+            . c a a a a a c . 
+            c a a a a a a a c 
+            c a a b b b a a c 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            . c c c c c c c . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . . . . b . 
+            . b . . . . . b . 
+            . . b . . . b . . 
+            . . . . . . . . . 
+            `,img`
+            . . c c c c c . . 
+            . c a a a a a c . 
+            c a a a a a a a c 
+            c a a b b b a a c 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            . c c c c c c c . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . . . . b . 
+            . . b . . . b . . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            `,img`
+            . . c c c c c . . 
+            . c a a a a a c . 
+            c a a a a a a a c 
+            c a a b b b a a c 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            . c c c c c c c . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . . . . b . 
+            . . b . . . b . . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            `,img`
+            . . c c c c c . . 
+            . c a a a a a c . 
+            c a a a a a a a c 
+            c a a b b b a a c 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            . c c c c c c c . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . . . . b . 
+            . b . . . . . b . 
+            . . b . . . b . . 
+            . . . . . . . . . 
+            `,img`
+            . . c c c c c . . 
+            . c a a a a a c . 
+            c a a a a a a a c 
+            c a a b b b a a c 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            . c c c c c c c . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . . . . b . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            `,img`
+            . . c c c c c . . 
+            . c a a a a a c . 
+            c a a a a a a a c 
+            c a a b b b a a c 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            . c c c c c c c . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . . . . b . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            `],
+        100,
+        characterAnimations.rule(Predicate.MovingUp)
+        )
+        characterAnimations.loopFrames(
+        weakJelly,
+        [img`
+            . . . b b b . . . . . . c c c c . . 
+            . . . . . . b . . . . c a a a a c . 
+            . . . . . . . b b b b c b b a a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . b b b b b b b c b b b a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . . . . b b b b c b b a a a c 
+            . . . . . . b . . . . c a a a a c . 
+            . . . b b b . . . . . . c c c c . . 
+            `,img`
+            . . . . . . . . . . . . c c c c . . 
+            . . b b b b b . . . . c a a a a c . 
+            . b . . . . . b b b b c b b a a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . b b b b b b b c b b b a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . b . . . . . b b b b c b b a a a c 
+            . . b b b b b . . . . c a a a a c . 
+            . . . . . . . . . . . . c c c c . . 
+            `,img`
+            . . . . . . . . . . . . c c c c . . 
+            . . . b b b b . . . . c a a a a c . 
+            . . b . . . . b b b b c b b a a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . b b b b b b b c b b b a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . b . . . . b b b b c b b a a a c 
+            . . . b b b b . . . . c a a a a c . 
+            . . . . . . . . . . . . c c c c . . 
+            `,img`
+            . . . . . . . . . . . . c c c c . . 
+            . . . b b b b . . . . c a a a a c . 
+            . . b . . . . b b b b c b b a a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . b b b b b b b c b b b a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . b . . . . b b b b c b b a a a c 
+            . . . b b b b . . . . c a a a a c . 
+            . . . . . . . . . . . . c c c c . . 
+            `,img`
+            . . . . . . . . . . . . c c c c . . 
+            . . b b b b b . . . . c a a a a c . 
+            . b . . . . . b b b b c b b a a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . b b b b b b b c b b b a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . b . . . . . b b b b c b b a a a c 
+            . . b b b b b . . . . c a a a a c . 
+            . . . . . . . . . . . . c c c c . . 
+            `,img`
+            . . . . . . . . . . . . c c c c . . 
+            . . . b b b b . . . . c a a a a c . 
+            . . . . . . . b b b b c b b a a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . b b b b b b b c b b b a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . . . . b b b b c b b a a a c 
+            . . . b b b b . . . . c a a a a c . 
+            . . . . . . . . . . . . c c c c . . 
+            `,img`
+            . . . . . . . . . . . . c c c c . . 
+            . . . b b b b . . . . c a a a a c . 
+            . . . . . . . b b b b c b b a a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . b b b b b b b c b b b a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . . . . b b b b c b b a a a c 
+            . . . b b b b . . . . c a a a a c . 
+            . . . . . . . . . . . . c c c c . . 
+            `],
+        100,
+        characterAnimations.rule(Predicate.MovingRight)
+        )
+        characterAnimations.loopFrames(
+        weakJelly,
+        [img`
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            b . . . . . . . b 
+            b . . . b . . . b 
+            b . . . b . . . b 
+            . b . . b . . b . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . c c c c c c c . 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            c a a b b b a a c 
+            c a a a a a a a c 
+            . c a a a a a c . 
+            . . c c c c c . . 
+            `,img`
+            . . . . . . . . . 
+            . . b . . . b . . 
+            . b . . . . . b . 
+            . b . . . . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . c c c c c c c . 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            c a a b b b a a c 
+            c a a a a a a a c 
+            . c a a a a a c . 
+            . . c c c c c . . 
+            `,img`
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . . b . . . b . . 
+            . b . . . . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . c c c c c c c . 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            c a a b b b a a c 
+            c a a a a a a a c 
+            . c a a a a a c . 
+            . . c c c c c . . 
+            `,img`
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . . b . . . b . . 
+            . b . . . . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . c c c c c c c . 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            c a a b b b a a c 
+            c a a a a a a a c 
+            . c a a a a a c . 
+            . . c c c c c . . 
+            `,img`
+            . . . . . . . . . 
+            . . b . . . b . . 
+            . b . . . . . b . 
+            . b . . . . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . c c c c c c c . 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            c a a b b b a a c 
+            c a a a a a a a c 
+            . c a a a a a c . 
+            . . c c c c c . . 
+            `,img`
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . b . . . . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . c c c c c c c . 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            c a a b b b a a c 
+            c a a a a a a a c 
+            . c a a a a a c . 
+            . . c c c c c . . 
+            `,img`
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . b . . . . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . c c c c c c c . 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            c a a b b b a a c 
+            c a a a a a a a c 
+            . c a a a a a c . 
+            . . c c c c c . . 
+            `],
+        100,
+        characterAnimations.rule(Predicate.MovingDown)
+        )
+        weakJelly.setFlag(SpriteFlag.GhostThroughWalls, true)
+    } else {
+        otherSprite.setFlag(SpriteFlag.GhostThroughSprites, true)
+        immune = 1
+        timer.after(1000, function () {
+            otherSprite.setFlag(SpriteFlag.GhostThroughSprites, false)
+            immune = 0
+        })
+        info.changeLifeBy(-1)
+    }
+})
 scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile22`, function (sprite, location) {
     for (let value of tiles.getTilesByType(assets.tile`myTile22`)) {
         tiles.setTileAt(value, assets.tile`myTile19`)
@@ -458,6 +1392,7 @@ scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile22`, function (sprite, 
         )
         jelly.setFlag(SpriteFlag.GhostThroughWalls, true)
     }
+    fighting = 1
 })
 controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
     if (PlayingGame == 1) {
@@ -689,7 +1624,456 @@ controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
     }
 })
 scene.onOverlapTile(SpriteKind.PlayerAttack, assets.tile`myTile22`, function (sprite, location) {
-	
+    for (let value of tiles.getTilesByType(assets.tile`myTile22`)) {
+        tiles.setTileAt(value, assets.tile`myTile19`)
+    }
+    for (let value of tiles.getTilesByType(assets.tile`myTile21`)) {
+        jelly = sprites.create(img`
+            . . c c c c . . . . . . b b b . . . 
+            . c a a a a c . . . . b . . . . . . 
+            c a a a b b c b b b b . . . . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a b b b c b b b b b b b . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a a b b c b b b b . . . . . . . 
+            . c a a a a c . . . . b . . . . . . 
+            . . c c c c . . . . . . b b b . . . 
+            `, SpriteKind.Enemy)
+        tiles.placeOnTile(jelly, value)
+        jelly.follow(hero, 35)
+        tiles.setTileAt(value, assets.tile`myTile19`)
+        characterAnimations.loopFrames(
+        jelly,
+        [img`
+            . . c c c c . . . . . . b b b . . . 
+            . c a a a a c . . . . b . . . . . . 
+            c a a a b b c b b b b . . . . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a b b b c b b b b b b b . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a a b b c b b b b . . . . . . . 
+            . c a a a a c . . . . b . . . . . . 
+            . . c c c c . . . . . . b b b . . . 
+            `,img`
+            . . c c c c . . . . . . . . . . . . 
+            . c a a a a c . . . . b b b b b . . 
+            c a a a b b c b b b b . . . . . b . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a b b b c b b b b b b b . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a a b b c b b b b . . . . . b . 
+            . c a a a a c . . . . b b b b b . . 
+            . . c c c c . . . . . . . . . . . . 
+            `,img`
+            . . c c c c . . . . . . . . . . . . 
+            . c a a a a c . . . . b b b b . . . 
+            c a a a b b c b b b b . . . . b . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a b b b c b b b b b b b . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a a b b c b b b b . . . . b . . 
+            . c a a a a c . . . . b b b b . . . 
+            . . c c c c . . . . . . . . . . . . 
+            `,img`
+            . . c c c c . . . . . . . . . . . . 
+            . c a a a a c . . . . b b b b . . . 
+            c a a a b b c b b b b . . . . b . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a b b b c b b b b b b b . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a a b b c b b b b . . . . b . . 
+            . c a a a a c . . . . b b b b . . . 
+            . . c c c c . . . . . . . . . . . . 
+            `,img`
+            . . c c c c . . . . . . . . . . . . 
+            . c a a a a c . . . . b b b b b . . 
+            c a a a b b c b b b b . . . . . b . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a b b b c b b b b b b b . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a a b b c b b b b . . . . . b . 
+            . c a a a a c . . . . b b b b b . . 
+            . . c c c c . . . . . . . . . . . . 
+            `,img`
+            . . c c c c . . . . . . . . . . . . 
+            . c a a a a c . . . . b b b b . . . 
+            c a a a b b c b b b b . . . . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a b b b c b b b b b b b . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a a b b c b b b b . . . . . . . 
+            . c a a a a c . . . . b b b b . . . 
+            . . c c c c . . . . . . . . . . . . 
+            `,img`
+            . . c c c c . . . . . . . . . . . . 
+            . c a a a a c . . . . b b b b . . . 
+            c a a a b b c b b b b . . . . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a b b b c b b b b b b b . . . . 
+            c a a b b b c . . . . . . . . . . . 
+            c a a a b b c b b b b . . . . . . . 
+            . c a a a a c . . . . b b b b . . . 
+            . . c c c c . . . . . . . . . . . . 
+            `],
+        100,
+        characterAnimations.rule(Predicate.MovingLeft)
+        )
+        characterAnimations.loopFrames(
+        jelly,
+        [img`
+            . . c c c c c . . 
+            . c a a a a a c . 
+            c a a a a a a a c 
+            c a a b b b a a c 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            . c c c c c c c . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . b . . b . . b . 
+            b . . . b . . . b 
+            b . . . b . . . b 
+            b . . . . . . . b 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            `,img`
+            . . c c c c c . . 
+            . c a a a a a c . 
+            c a a a a a a a c 
+            c a a b b b a a c 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            . c c c c c c c . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . . . . b . 
+            . b . . . . . b . 
+            . . b . . . b . . 
+            . . . . . . . . . 
+            `,img`
+            . . c c c c c . . 
+            . c a a a a a c . 
+            c a a a a a a a c 
+            c a a b b b a a c 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            . c c c c c c c . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . . . . b . 
+            . . b . . . b . . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            `,img`
+            . . c c c c c . . 
+            . c a a a a a c . 
+            c a a a a a a a c 
+            c a a b b b a a c 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            . c c c c c c c . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . . . . b . 
+            . . b . . . b . . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            `,img`
+            . . c c c c c . . 
+            . c a a a a a c . 
+            c a a a a a a a c 
+            c a a b b b a a c 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            . c c c c c c c . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . . . . b . 
+            . b . . . . . b . 
+            . . b . . . b . . 
+            . . . . . . . . . 
+            `,img`
+            . . c c c c c . . 
+            . c a a a a a c . 
+            c a a a a a a a c 
+            c a a b b b a a c 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            . c c c c c c c . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . . . . b . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            `,img`
+            . . c c c c c . . 
+            . c a a a a a c . 
+            c a a a a a a a c 
+            c a a b b b a a c 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            . c c c c c c c . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . . . . b . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            `],
+        100,
+        characterAnimations.rule(Predicate.MovingUp)
+        )
+        characterAnimations.loopFrames(
+        jelly,
+        [img`
+            . . . b b b . . . . . . c c c c . . 
+            . . . . . . b . . . . c a a a a c . 
+            . . . . . . . b b b b c b b a a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . b b b b b b b c b b b a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . . . . b b b b c b b a a a c 
+            . . . . . . b . . . . c a a a a c . 
+            . . . b b b . . . . . . c c c c . . 
+            `,img`
+            . . . . . . . . . . . . c c c c . . 
+            . . b b b b b . . . . c a a a a c . 
+            . b . . . . . b b b b c b b a a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . b b b b b b b c b b b a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . b . . . . . b b b b c b b a a a c 
+            . . b b b b b . . . . c a a a a c . 
+            . . . . . . . . . . . . c c c c . . 
+            `,img`
+            . . . . . . . . . . . . c c c c . . 
+            . . . b b b b . . . . c a a a a c . 
+            . . b . . . . b b b b c b b a a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . b b b b b b b c b b b a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . b . . . . b b b b c b b a a a c 
+            . . . b b b b . . . . c a a a a c . 
+            . . . . . . . . . . . . c c c c . . 
+            `,img`
+            . . . . . . . . . . . . c c c c . . 
+            . . . b b b b . . . . c a a a a c . 
+            . . b . . . . b b b b c b b a a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . b b b b b b b c b b b a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . b . . . . b b b b c b b a a a c 
+            . . . b b b b . . . . c a a a a c . 
+            . . . . . . . . . . . . c c c c . . 
+            `,img`
+            . . . . . . . . . . . . c c c c . . 
+            . . b b b b b . . . . c a a a a c . 
+            . b . . . . . b b b b c b b a a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . b b b b b b b c b b b a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . b . . . . . b b b b c b b a a a c 
+            . . b b b b b . . . . c a a a a c . 
+            . . . . . . . . . . . . c c c c . . 
+            `,img`
+            . . . . . . . . . . . . c c c c . . 
+            . . . b b b b . . . . c a a a a c . 
+            . . . . . . . b b b b c b b a a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . b b b b b b b c b b b a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . . . . b b b b c b b a a a c 
+            . . . b b b b . . . . c a a a a c . 
+            . . . . . . . . . . . . c c c c . . 
+            `,img`
+            . . . . . . . . . . . . c c c c . . 
+            . . . b b b b . . . . c a a a a c . 
+            . . . . . . . b b b b c b b a a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . b b b b b b b c b b b a a c 
+            . . . . . . . . . . . c b b b a a c 
+            . . . . . . . b b b b c b b a a a c 
+            . . . b b b b . . . . c a a a a c . 
+            . . . . . . . . . . . . c c c c . . 
+            `],
+        100,
+        characterAnimations.rule(Predicate.MovingRight)
+        )
+        characterAnimations.loopFrames(
+        jelly,
+        [img`
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            b . . . . . . . b 
+            b . . . b . . . b 
+            b . . . b . . . b 
+            . b . . b . . b . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . c c c c c c c . 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            c a a b b b a a c 
+            c a a a a a a a c 
+            . c a a a a a c . 
+            . . c c c c c . . 
+            `,img`
+            . . . . . . . . . 
+            . . b . . . b . . 
+            . b . . . . . b . 
+            . b . . . . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . c c c c c c c . 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            c a a b b b a a c 
+            c a a a a a a a c 
+            . c a a a a a c . 
+            . . c c c c c . . 
+            `,img`
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . . b . . . b . . 
+            . b . . . . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . c c c c c c c . 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            c a a b b b a a c 
+            c a a a a a a a c 
+            . c a a a a a c . 
+            . . c c c c c . . 
+            `,img`
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . . b . . . b . . 
+            . b . . . . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . c c c c c c c . 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            c a a b b b a a c 
+            c a a a a a a a c 
+            . c a a a a a c . 
+            . . c c c c c . . 
+            `,img`
+            . . . . . . . . . 
+            . . b . . . b . . 
+            . b . . . . . b . 
+            . b . . . . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . c c c c c c c . 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            c a a b b b a a c 
+            c a a a a a a a c 
+            . c a a a a a c . 
+            . . c c c c c . . 
+            `,img`
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . b . . . . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . c c c c c c c . 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            c a a b b b a a c 
+            c a a a a a a a c 
+            . c a a a a a c . 
+            . . c c c c c . . 
+            `,img`
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . . . . . . . . . 
+            . b . . . . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . b . . b . . b . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . . b . b . b . . 
+            . c c c c c c c . 
+            c a b b b b b a c 
+            c a b b b b b a c 
+            c a a b b b a a c 
+            c a a a a a a a c 
+            . c a a a a a c . 
+            . . c c c c c . . 
+            `],
+        100,
+        characterAnimations.rule(Predicate.MovingDown)
+        )
+    }
+    fighting = 1
 })
 controller.left.onEvent(ControllerButtonEvent.Pressed, function () {
     if (IsAttacking == 0) {
@@ -699,6 +2083,60 @@ controller.left.onEvent(ControllerButtonEvent.Pressed, function () {
 controller.right.onEvent(ControllerButtonEvent.Pressed, function () {
     if (IsAttacking == 0) {
         dir = 1
+    }
+})
+sprites.onOverlap(SpriteKind.Enemy, SpriteKind.Player, function (sprite, otherSprite) {
+    otherSprite.setFlag(SpriteFlag.GhostThroughSprites, true)
+    immune = 1
+    timer.after(1000, function () {
+        otherSprite.setFlag(SpriteFlag.GhostThroughSprites, false)
+        immune = 0
+    })
+    info.changeLifeBy(-1)
+})
+sprites.onOverlap(SpriteKind.Weak_Eneny, SpriteKind.PlayerAttack, function (sprite, otherSprite) {
+    if (dir == 0 && sprite.x < otherSprite.x) {
+        sprite.follow(otherSprite, 0)
+        characterAnimations.setCharacterAnimationsEnabled(sprite, false)
+        sprite.setImage(img`
+            . . . 2 2 2 . . . . . . 2 2 2 2 . . 
+            . . . . . . 2 . . . . 2 2 2 2 2 2 . 
+            . . . . . . . 2 2 2 2 2 2 2 2 2 2 2 
+            . . . . . . . . . . . 2 2 2 2 2 2 2 
+            . . . . 2 2 2 2 2 2 2 2 2 2 2 2 2 2 
+            . . . . . . . . . . . 2 2 2 2 2 2 2 
+            . . . . . . . 2 2 2 2 2 2 2 2 2 2 2 
+            . . . . . . 2 . . . . 2 2 2 2 2 2 . 
+            . . . 2 2 2 . . . . . . 2 2 2 2 . . 
+            `)
+        sprite.vx = -100
+        pause(200)
+        sprites.destroy(sprite)
+    } else if (dir == 1 && sprite.x > otherSprite.x) {
+        sprite.follow(otherSprite, 0)
+        characterAnimations.setCharacterAnimationsEnabled(sprite, false)
+        sprite.setImage(img`
+            . . 2 2 2 2 . . . . . . 2 2 2 . . . 
+            . 2 2 2 2 2 2 . . . . 2 . . . . . . 
+            2 2 2 2 2 2 2 2 2 2 2 . . . . . . . 
+            2 2 2 2 2 2 2 . . . . . . . . . . . 
+            2 2 2 2 2 2 2 2 2 2 2 2 2 2 . . . . 
+            2 2 2 2 2 2 2 . . . . . . . . . . . 
+            2 2 2 2 2 2 2 2 2 2 2 . . . . . . . 
+            . 2 2 2 2 2 2 . . . . 2 . . . . . . 
+            . . 2 2 2 2 . . . . . . 2 2 2 . . . 
+            `)
+        sprite.vx = 100
+        pause(200)
+        sprites.destroy(sprite)
+    } else {
+        otherSprite.setFlag(SpriteFlag.GhostThroughSprites, true)
+        immune = 1
+        timer.after(1000, function () {
+            otherSprite.setFlag(SpriteFlag.GhostThroughSprites, false)
+            immune = 0
+        })
+        info.changeLifeBy(-1)
     }
 })
 function bossScene () {
@@ -1561,17 +2999,31 @@ function load_map (map: number) {
         }
     }
 }
+sprites.onOverlap(SpriteKind.Weak_Eneny, SpriteKind.Player, function (sprite, otherSprite) {
+    otherSprite.setFlag(SpriteFlag.GhostThroughSprites, true)
+    immune = 1
+    timer.after(1000, function () {
+        otherSprite.setFlag(SpriteFlag.GhostThroughSprites, false)
+        immune = 0
+    })
+    info.changeLifeBy(-1)
+})
 let bossbar: StatusBarSprite = null
 let bar_ui: Sprite = null
 let _null: Sprite = null
-let dir = 0
 let IsAttacking = 0
-let hero: Sprite = null
 let jelly: Sprite = null
+let hero: Sprite = null
+let weakJelly: Sprite = null
+let dir = 0
 let PlayingGame = 0
 let BossTime = 0
 let debug_stats = ""
 let skipDialougue = ""
+let immune = 0
+let fighting = 0
+fighting = 0
+immune = 0
 color.setColor(11, color.rgb(221, 152, 210))
 skipDialougue = "OFF"
 debug_stats = "OFF"
@@ -1745,6 +3197,28 @@ if (story.checkLastAnswer("New Game")) {
 }
 forever(function () {
     blockSettings.writeNumber("life", info.life())
+})
+forever(function () {
+    if (fighting == 1) {
+        if (sprites.allOfKind(SpriteKind.Enemy).length < 1 && sprites.allOfKind(SpriteKind.Weak_Eneny).length < 1) {
+            fighting = 0
+            for (let value of tiles.getTilesByType(sprites.dungeon.stairLadder)) {
+                tiles.setTileAt(value, assets.tile`myTile19`)
+                tiles.setWallAt(value, false)
+            }
+            hero.sayText("Proceed to the stairs.")
+        }
+    }
+})
+forever(function () {
+    if (immune == 1) {
+        hero.setFlag(SpriteFlag.Invisible, true)
+        pause(50)
+        hero.setFlag(SpriteFlag.Invisible, false)
+        pause(50)
+    } else {
+        hero.setFlag(SpriteFlag.Invisible, false)
+    }
 })
 forever(function () {
     if (debug_stats == "ON") {
