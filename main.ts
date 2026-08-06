@@ -5,6 +5,187 @@ namespace SpriteKind {
     export const UI = SpriteKind.create()
     export const Weak_Eneny = SpriteKind.create()
 }
+/**
+ * PPPPPPPPPPPPPPPPP                                                                                                                                        iiii                                     
+ * 
+ * P::::::::::::::::P                                                                                                                                      i::::i                                    
+ * 
+ * P::::::PPPPPP:::::P                                                                                                                                      iiii                                     
+ * 
+ * PP:::::P     P:::::P                                                                                                                                                                              
+ * 
+ *   P::::P     P:::::Prrrrr   rrrrrrrrr      ooooooooooo      ggggggggg   gggggrrrrr   rrrrrrrrr       eeeeeeeeeeee        ssssssssss       ssssssssss   iiiiiii    ooooooooooo   nnnn  nnnnnnnn    
+ * 
+ *   P::::P     P:::::Pr::::rrr:::::::::r   oo:::::::::::oo   g:::::::::ggg::::gr::::rrr:::::::::r    ee::::::::::::ee    ss::::::::::s    ss::::::::::s  i:::::i  oo:::::::::::oo n:::nn::::::::nn  
+ * 
+ *   P::::PPPPPP:::::P r:::::::::::::::::r o:::::::::::::::o g:::::::::::::::::gr:::::::::::::::::r  e::::::eeeee:::::eess:::::::::::::s ss:::::::::::::s  i::::i o:::::::::::::::on::::::::::::::nn 
+ * 
+ *   P:::::::::::::PP  rr::::::rrrrr::::::ro:::::ooooo:::::og::::::ggggg::::::ggrr::::::rrrrr::::::re::::::e     e:::::es::::::ssss:::::ss::::::ssss:::::s i::::i o:::::ooooo:::::onn:::::::::::::::n
+ * 
+ *   P::::PPPPPPPPP     r:::::r     r:::::ro::::o     o::::og:::::g     g:::::g  r:::::r     r:::::re:::::::eeeee::::::e s:::::s  ssssss  s:::::s  ssssss  i::::i o::::o     o::::o  n:::::nnnn:::::n
+ * 
+ *   P::::P             r:::::r     rrrrrrro::::o     o::::og:::::g     g:::::g  r:::::r     rrrrrrre:::::::::::::::::e    s::::::s         s::::::s       i::::i o::::o     o::::o  n::::n    n::::n
+ * 
+ *   P::::P             r:::::r            o::::o     o::::og:::::g     g:::::g  r:::::r            e::::::eeeeeeeeeee        s::::::s         s::::::s    i::::i o::::o     o::::o  n::::n    n::::n
+ * 
+ *   P::::P             r:::::r            o::::o     o::::og::::::g    g:::::g  r:::::r            e:::::::e           ssssss   s:::::s ssssss   s:::::s  i::::i o::::o     o::::o  n::::n    n::::n
+ * 
+ * PP::::::PP           r:::::r            o:::::ooooo:::::og:::::::ggggg:::::g  r:::::r            e::::::::e          s:::::ssss::::::ss:::::ssss::::::si::::::io:::::ooooo:::::o  n::::n    n::::n
+ * 
+ * P::::::::P           r:::::r            o:::::::::::::::o g::::::::::::::::g  r:::::r             e::::::::eeeeeeee  s::::::::::::::s s::::::::::::::s i::::::io:::::::::::::::o  n::::n    n::::n
+ * 
+ * P::::::::P           r:::::r             oo:::::::::::oo   gg::::::::::::::g  r:::::r              ee:::::::::::::e   s:::::::::::ss   s:::::::::::ss  i::::::i oo:::::::::::oo   n::::n    n::::n
+ * 
+ * PPPPPPPPPP           rrrrrrr               ooooooooooo       gggggggg::::::g  rrrrrrr                eeeeeeeeeeeeee    sssssssssss      sssssssssss    iiiiiiii   ooooooooooo     nnnnnn    nnnnnn
+ * 
+ *                                                                      g:::::g                                                                                                                      
+ * 
+ *                                                          gggggg      g:::::g                                                                                                                      
+ * 
+ *                                                          g:::::gg   gg:::::g                                                                                                                      
+ * 
+ *                                                           g::::::ggg:::::::g                                                                                                                      
+ * 
+ *                                                            gg:::::::::::::g                                                                                                                       
+ * 
+ *                                                              ggg::::::ggg                                                                                                                         
+ * 
+ *                                                                 gggggg
+ */
+/**
+ * BBBBBBBBBBBBBBBBB                                                      
+ * 
+ * B::::::::::::::::B                                                     
+ * 
+ * B::::::BBBBBB:::::B                                                    
+ * 
+ * BB:::::B     B:::::B                                                   
+ * 
+ *   B::::B     B:::::B   ooooooooooo       ssssssssss       ssssssssss   
+ * 
+ *   B::::B     B:::::B oo:::::::::::oo   ss::::::::::s    ss::::::::::s  
+ * 
+ *   B::::BBBBBB:::::B o:::::::::::::::oss:::::::::::::s ss:::::::::::::s 
+ * 
+ *   B:::::::::::::BB  o:::::ooooo:::::os::::::ssss:::::ss::::::ssss:::::s
+ * 
+ *   B::::BBBBBB:::::B o::::o     o::::o s:::::s  ssssss  s:::::s  ssssss 
+ * 
+ *   B::::B     B:::::Bo::::o     o::::o   s::::::s         s::::::s      
+ * 
+ *   B::::B     B:::::Bo::::o     o::::o      s::::::s         s::::::s   
+ * 
+ *   B::::B     B:::::Bo::::o     o::::ossssss   s:::::s ssssss   s:::::s 
+ * 
+ * BB:::::BBBBBB::::::Bo:::::ooooo:::::os:::::ssss::::::ss:::::ssss::::::s
+ * 
+ * B:::::::::::::::::B o:::::::::::::::os::::::::::::::s s::::::::::::::s 
+ * 
+ * B::::::::::::::::B   oo:::::::::::oo  s:::::::::::ss   s:::::::::::ss  
+ * 
+ * BBBBBBBBBBBBBBBBB      ooooooooooo     sssssssssss      sssssssssss
+ */
+/**
+ * CCCCCCCCCCCCC                                            tttt                                              lllllll 
+ * 
+ *      CCC::::::::::::C                                         ttt:::t                                              l:::::l 
+ * 
+ *    CC:::::::::::::::C                                         t:::::t                                              l:::::l 
+ * 
+ *   C:::::CCCCCCCC::::C                                         t:::::t                                              l:::::l 
+ * 
+ *  C:::::C       CCCCCC   ooooooooooo   nnnn  nnnnnnnn    ttttttt:::::ttttttt   rrrrr   rrrrrrrrr      ooooooooooo    l::::l 
+ * 
+ * C:::::C               oo:::::::::::oo n:::nn::::::::nn  t:::::::::::::::::t   r::::rrr:::::::::r   oo:::::::::::oo  l::::l 
+ * 
+ * C:::::C              o:::::::::::::::on::::::::::::::nn t:::::::::::::::::t   r:::::::::::::::::r o:::::::::::::::o l::::l 
+ * 
+ * C:::::C              o:::::ooooo:::::onn:::::::::::::::ntttttt:::::::tttttt   rr::::::rrrrr::::::ro:::::ooooo:::::o l::::l 
+ * 
+ * C:::::C              o::::o     o::::o  n:::::nnnn:::::n      t:::::t          r:::::r     r:::::ro::::o     o::::o l::::l 
+ * 
+ * C:::::C              o::::o     o::::o  n::::n    n::::n      t:::::t          r:::::r     rrrrrrro::::o     o::::o l::::l 
+ * 
+ * C:::::C              o::::o     o::::o  n::::n    n::::n      t:::::t          r:::::r            o::::o     o::::o l::::l 
+ * 
+ *  C:::::C       CCCCCCo::::o     o::::o  n::::n    n::::n      t:::::t    ttttttr:::::r            o::::o     o::::o l::::l 
+ * 
+ *   C:::::CCCCCCCC::::Co:::::ooooo:::::o  n::::n    n::::n      t::::::tttt:::::tr:::::r            o:::::ooooo:::::ol::::::l
+ * 
+ *    CC:::::::::::::::Co:::::::::::::::o  n::::n    n::::n      tt::::::::::::::tr:::::r            o:::::::::::::::ol::::::l
+ * 
+ *      CCC::::::::::::C oo:::::::::::oo   n::::n    n::::n        tt:::::::::::ttr:::::r             oo:::::::::::oo l::::::l
+ * 
+ *         CCCCCCCCCCCCC   ooooooooooo     nnnnnn    nnnnnn          ttttttttttt  rrrrrrr               ooooooooooo   llllllll
+ */
+/**
+ * bbbbbbbb                                                    
+ * 
+ *         CCCCCCCCCCCCC                                        b::::::b                                      tttt          
+ * 
+ *      CCC::::::::::::C                                        b::::::b                                   ttt:::t          
+ * 
+ *    CC:::::::::::::::C                                        b::::::b                                   t:::::t          
+ * 
+ *   C:::::CCCCCCCC::::C                                         b:::::b                                   t:::::t          
+ * 
+ *  C:::::C       CCCCCC   ooooooooooo      mmmmmmm    mmmmmmm   b:::::bbbbbbbbb      aaaaaaaaaaaaa  ttttttt:::::ttttttt    
+ * 
+ * C:::::C               oo:::::::::::oo  mm:::::::m  m:::::::mm b::::::::::::::bb    a::::::::::::a t:::::::::::::::::t    
+ * 
+ * C:::::C              o:::::::::::::::om::::::::::mm::::::::::mb::::::::::::::::b   aaaaaaaaa:::::at:::::::::::::::::t    
+ * 
+ * C:::::C              o:::::ooooo:::::om::::::::::::::::::::::mb:::::bbbbb:::::::b           a::::atttttt:::::::tttttt    
+ * 
+ * C:::::C              o::::o     o::::om:::::mmm::::::mmm:::::mb:::::b    b::::::b    aaaaaaa:::::a      t:::::t          
+ * 
+ * C:::::C              o::::o     o::::om::::m   m::::m   m::::mb:::::b     b:::::b  aa::::::::::::a      t:::::t          
+ * 
+ * C:::::C              o::::o     o::::om::::m   m::::m   m::::mb:::::b     b:::::b a::::aaaa::::::a      t:::::t          
+ * 
+ *  C:::::C       CCCCCCo::::o     o::::om::::m   m::::m   m::::mb:::::b     b:::::ba::::a    a:::::a      t:::::t    tttttt
+ * 
+ *   C:::::CCCCCCCC::::Co:::::ooooo:::::om::::m   m::::m   m::::mb:::::bbbbbb::::::ba::::a    a:::::a      t::::::tttt:::::t
+ * 
+ *    CC:::::::::::::::Co:::::::::::::::om::::m   m::::m   m::::mb::::::::::::::::b a:::::aaaa::::::a      tt::::::::::::::t
+ * 
+ *      CCC::::::::::::C oo:::::::::::oo m::::m   m::::m   m::::mb:::::::::::::::b   a::::::::::aa:::a       tt:::::::::::tt
+ * 
+ *         CCCCCCCCCCCCC   ooooooooooo   mmmmmm   mmmmmm   mmmmmmbbbbbbbbbbbbbbbb     aaaaaaaaaa  aaaa         ttttttttttt
+ */
+/**
+ * MMMMMMMM               MMMMMMMM                                                        
+ * 
+ * M:::::::M             M:::::::M                                                        
+ * 
+ * M::::::::M           M::::::::M                                                        
+ * 
+ * M:::::::::M         M:::::::::M                                                        
+ * 
+ * M::::::::::M       M::::::::::M    eeeeeeeeeeee    nnnn  nnnnnnnn    uuuuuu    uuuuuu  
+ * 
+ * M:::::::::::M     M:::::::::::M  ee::::::::::::ee  n:::nn::::::::nn  u::::u    u::::u  
+ * 
+ * M:::::::M::::M   M::::M:::::::M e::::::eeeee:::::een::::::::::::::nn u::::u    u::::u  
+ * 
+ * M::::::M M::::M M::::M M::::::Me::::::e     e:::::enn:::::::::::::::nu::::u    u::::u  
+ * 
+ * M::::::M  M::::M::::M  M::::::Me:::::::eeeee::::::e  n:::::nnnn:::::nu::::u    u::::u  
+ * 
+ * M::::::M   M:::::::M   M::::::Me:::::::::::::::::e   n::::n    n::::nu::::u    u::::u  
+ * 
+ * M::::::M    M:::::M    M::::::Me::::::eeeeeeeeeee    n::::n    n::::nu::::u    u::::u  
+ * 
+ * M::::::M     MMMMM     M::::::Me:::::::e             n::::n    n::::nu:::::uuuu:::::u  
+ * 
+ * M::::::M               M::::::Me::::::::e            n::::n    n::::nu:::::::::::::::uu
+ * 
+ * M::::::M               M::::::M e::::::::eeeeeeee    n::::n    n::::n u:::::::::::::::u
+ * 
+ * M::::::M               M::::::M  ee:::::::::::::e    n::::n    n::::n  uu::::::::uu:::u
+ * 
+ * MMMMMMMM               MMMMMMMM    eeeeeeeeeeeeee    nnnnnn    nnnnnn    uuuuuuuu  uuuu
+ */
 function start_boss () {
 	
 }
@@ -2345,6 +2526,7 @@ function load_map (map: number) {
         . . . . . f f f f f f . . . . . 
         . . . . . f f . . f f . . . . . 
         `, SpriteKind.Player)
+    info.setLife(blockSettings.readNumber("life"))
     PlayingGame = 1
     if (debug_stats == "ON") {
         hero.setFlag(SpriteFlag.ShowPhysics, true)
@@ -2651,7 +2833,6 @@ function load_map (map: number) {
     )
     blockSettings.writeNumber("saveData", map)
     if (map == 0) {
-        info.setLife(5)
         tiles.setCurrentTilemap(tilemap`level1`)
         tiles.placeOnRandomTile(hero, assets.tile`myTile20`)
         tiles.setTileAt(tiles.getTileLocation(2, 8), assets.tile`myTile19`)
@@ -2998,7 +3179,79 @@ function load_map (map: number) {
             game.showLongText("Strange...", DialogLayout.Bottom)
         }
     }
+    if (map == 1) {
+        tiles.setCurrentTilemap(tilemap`level3`)
+        tiles.placeOnRandomTile(hero, assets.tile`myTile20`)
+        tiles.setTileAt(tiles.getTileLocation(2, 2), assets.tile`myTile19`)
+        game.setDialogFrame(img`
+            1111111111111111111111111111111111111111..
+            1f1ffffffffffffffffffffffffffffffffff1f1..
+            111ffffffffffffffffffffffffffffffffff111..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            111ffffffffffffffffffffffffffffffffff111..
+            1f1ffffffffffffffffffffffffffffffffff1f1..
+            1111111111111111111111111111111111111111..
+            ..........................................
+            ..........................................
+            `)
+        game.setDialogTextColor(1)
+        game.setDialogCursor(img`
+            1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+            1 6 6 6 f f f 2 2 f f f 6 6 6 1 
+            1 6 6 f f f 2 2 2 2 f f f 6 6 1 
+            1 6 f f f e e e e e e f f f 6 1 
+            1 6 f f e 2 2 2 2 2 2 e e f 6 1 
+            1 6 f e 2 f f f f f f 2 e f 6 1 
+            1 6 f f f f e e e e f f f f 6 1 
+            1 f f e f b f 4 4 b f f e f f 1 
+            1 f e e 4 1 f d d 1 f 4 e e f 1 
+            1 6 f e e d d d d d d e e f 6 1 
+            1 6 6 f e e 4 4 4 4 e e f 6 6 1 
+            1 6 e 4 f 2 2 2 2 2 2 f 4 e 6 1 
+            1 6 4 d f 2 2 2 2 2 2 f d 4 6 1 
+            1 6 4 4 f 4 4 5 5 4 4 f 4 4 6 1 
+            1 6 6 6 6 f f f f f f 6 6 6 6 1 
+            1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+            `)
+        game.showLongText("Looks like there's gonna be more in this room...", DialogLayout.Bottom)
+    }
 }
+scene.onOverlapTile(SpriteKind.Player, sprites.dungeon.stairLarge, function (sprite, location) {
+    load_map(blockSettings.readNumber("saveData") + 1)
+})
 sprites.onOverlap(SpriteKind.Weak_Eneny, SpriteKind.Player, function (sprite, otherSprite) {
     otherSprite.setFlag(SpriteFlag.GhostThroughSprites, true)
     immune = 1
@@ -3156,7 +3409,11 @@ while (!(story.checkLastAnswer("New Game")) && !(story.checkLastAnswer("Continue
         `)
     story.showPlayerChoices("Start Game", "Options", "Acheivments")
     if (story.checkLastAnswer("Start Game")) {
-        story.showPlayerChoices("New Game", "Continue", "Cancel")
+        if (blockSettings.readNumber("saveData") != 0) {
+            story.showPlayerChoices("New Game", "Continue", "Cancel")
+        } else {
+            story.showPlayerChoices("New Game", "Cancel")
+        }
     } else if (story.checkLastAnswer("Options")) {
         while (!(story.checkLastAnswer("Exit"))) {
             story.showPlayerChoices("Skip Dialogue - " + skipDialougue, "Debug Mode - " + debug_stats, "Exit")
@@ -3184,20 +3441,19 @@ if (story.checkLastAnswer("New Game")) {
         if (game.ask("Are you sure?", "This will delete your current progress")) {
             music.stopAllSounds()
             blockSettings.writeNumber("saveData", 0)
+            blockSettings.writeNumber("life", 5)
             load_map(0)
         }
     } else {
         music.stopAllSounds()
         blockSettings.writeNumber("saveData", 0)
+        blockSettings.writeNumber("life", 5)
         load_map(0)
     }
 } else if (story.checkLastAnswer("Continue")) {
     music.stopAllSounds()
     load_map(blockSettings.readNumber("saveData"))
 }
-forever(function () {
-    blockSettings.writeNumber("life", info.life())
-})
 forever(function () {
     if (fighting == 1) {
         if (sprites.allOfKind(SpriteKind.Enemy).length < 1 && sprites.allOfKind(SpriteKind.Weak_Eneny).length < 1) {
@@ -3211,6 +3467,14 @@ forever(function () {
     }
 })
 forever(function () {
+    if (BossTime == 1) {
+        bar_ui.x = scene.cameraProperty(CameraProperty.X)
+        bar_ui.y = scene.cameraProperty(CameraProperty.Y) - 50
+        bar_ui.setFlag(SpriteFlag.GhostThroughWalls, true)
+        bar_ui.setFlag(SpriteFlag.StayInScreen, true)
+    }
+})
+forever(function () {
     if (immune == 1) {
         hero.setFlag(SpriteFlag.Invisible, true)
         pause(50)
@@ -3221,15 +3485,12 @@ forever(function () {
     }
 })
 forever(function () {
-    if (debug_stats == "ON") {
-        hero.sayText("D=" + dir + " A=" + IsAttacking, 500, false)
+    if (PlayingGame == 1) {
+        blockSettings.writeNumber("life", info.life())
     }
 })
 forever(function () {
-    if (BossTime == 1) {
-        bar_ui.x = scene.cameraProperty(CameraProperty.X)
-        bar_ui.y = scene.cameraProperty(CameraProperty.Y) - 50
-        bar_ui.setFlag(SpriteFlag.GhostThroughWalls, true)
-        bar_ui.setFlag(SpriteFlag.StayInScreen, true)
+    if (debug_stats == "ON") {
+        hero.sayText("D=" + dir + " A=" + IsAttacking, 500, false)
     }
 })
