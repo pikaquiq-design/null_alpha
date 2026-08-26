@@ -86,6 +86,39 @@ namespace SpriteKind {
  * BBBBBBBBBBBBBBBBB      ooooooooooo     sssssssssss      sssssssssss
  */
 /**
+ * MMMMMMMM               MMMMMMMM                                     iiii                      
+ * 
+ * M:::::::M             M:::::::M                                    i::::i                     
+ * 
+ * M::::::::M           M::::::::M                                     iiii                      
+ * 
+ * M:::::::::M         M:::::::::M                                                               
+ * 
+ * M::::::::::M       M::::::::::Muuuuuu    uuuuuu      ssssssssss   iiiiiii     cccccccccccccccc
+ * 
+ * M:::::::::::M     M:::::::::::Mu::::u    u::::u    ss::::::::::s  i:::::i   cc:::::::::::::::c
+ * 
+ * M:::::::M::::M   M::::M:::::::Mu::::u    u::::u  ss:::::::::::::s  i::::i  c:::::::::::::::::c
+ * 
+ * M::::::M M::::M M::::M M::::::Mu::::u    u::::u  s::::::ssss:::::s i::::i c:::::::cccccc:::::c
+ * 
+ * M::::::M  M::::M::::M  M::::::Mu::::u    u::::u   s:::::s  ssssss  i::::i c::::::c     ccccccc
+ * 
+ * M::::::M   M:::::::M   M::::::Mu::::u    u::::u     s::::::s       i::::i c:::::c             
+ * 
+ * M::::::M    M:::::M    M::::::Mu::::u    u::::u        s::::::s    i::::i c:::::c             
+ * 
+ * M::::::M     MMMMM     M::::::Mu:::::uuuu:::::u  ssssss   s:::::s  i::::i c::::::c     ccccccc
+ * 
+ * M::::::M               M::::::Mu:::::::::::::::uus:::::ssss::::::si::::::ic:::::::cccccc:::::c
+ * 
+ * M::::::M               M::::::M u:::::::::::::::us::::::::::::::s i::::::i c:::::::::::::::::c
+ * 
+ * M::::::M               M::::::M  uu::::::::uu:::u s:::::::::::ss  i::::::i  cc:::::::::::::::c
+ * 
+ * MMMMMMMM               MMMMMMMM    uuuuuuuu  uuuu  sssssssssss    iiiiiiii    cccccccccccccccc
+ */
+/**
  * CCCCCCCCCCCCC                                            tttt                                              lllllll 
  * 
  *      CCC::::::::::::C                                         ttt:::t                                              l:::::l 
@@ -2872,6 +2905,14 @@ info.onLifeZero(function () {
         )
         timer.after(5000, function () {
             game.setGameOverEffect(false, color.Darken)
+            game.setDialogCursor(img`
+                . 1 1 . 
+                1 . . 1 
+                1 1 1 1 
+                1 . . 1 
+                1 . . 1 
+                1 . . 1 
+                `)
             game.gameOver(false)
         })
     }
@@ -3805,6 +3846,75 @@ function load_map (map: number) {
             `)
         game.showLongText("Looks like there's gonna be more in this room...", DialogLayout.Bottom)
     }
+    if (map == 2) {
+        tiles.setCurrentTilemap(tilemap`level4`)
+        tiles.placeOnRandomTile(hero, assets.tile`myTile20`)
+        tiles.setTileAt(tiles.getTileLocation(2, 2), assets.tile`myTile19`)
+        game.setDialogFrame(img`
+            1111111111111111111111111111111111111111..
+            1f1ffffffffffffffffffffffffffffffffff1f1..
+            111ffffffffffffffffffffffffffffffffff111..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            1ffffffffffffffffffffffffffffffffffffff1..
+            111ffffffffffffffffffffffffffffffffff111..
+            1f1ffffffffffffffffffffffffffffffffff1f1..
+            1111111111111111111111111111111111111111..
+            ..........................................
+            ..........................................
+            `)
+        game.setDialogTextColor(1)
+        game.setDialogCursor(img`
+            1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+            1 6 6 6 f f f 2 2 f f f 6 6 6 1 
+            1 6 6 f f f 2 2 2 2 f f f 6 6 1 
+            1 6 f f f e e e e e e f f f 6 1 
+            1 6 f f e 2 2 2 2 2 2 e e f 6 1 
+            1 6 f e 2 f f f f f f 2 e f 6 1 
+            1 6 f f f f e e e e f f f f 6 1 
+            1 f f e f b f 4 4 b f f e f f 1 
+            1 f e e 4 1 f d d 1 f 4 e e f 1 
+            1 6 f e e d d d d d d e e f 6 1 
+            1 6 6 f e e 4 4 4 4 e e f 6 6 1 
+            1 6 e 4 f 2 2 2 2 2 2 f 4 e 6 1 
+            1 6 4 d f 2 2 2 2 2 2 f d 4 6 1 
+            1 6 4 4 f 4 4 5 5 4 4 f 4 4 6 1 
+            1 6 6 6 6 f f f f f f 6 6 6 6 1 
+            1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+            `)
+        game.showLongText("Looks like there's gonna be more in this room...", DialogLayout.Bottom)
+    }
 }
 scene.onOverlapTile(SpriteKind.Player, sprites.dungeon.stairLarge, function (sprite, location) {
     load_map(blockSettings.readNumber("saveData") + 1)
@@ -3999,18 +4109,21 @@ if (story.checkLastAnswer("New Game")) {
     if (blockSettings.readNumber("saveData") != 0) {
         if (game.ask("Are you sure?", "This will delete your current progress")) {
             music.stopAllSounds()
+            music.play(music.createSong(hex`003c000408040103001c0001dc00690000045e0100040000000000000000000005640001040003360000001000010d10002000010f20003000019530004000011440005000019050006000010c600070000195700078000118780080000116`), music.PlaybackMode.LoopingInBackground)
             blockSettings.writeNumber("saveData", 0)
             blockSettings.writeNumber("life", 5)
             load_map(0)
         }
     } else {
         music.stopAllSounds()
+        music.play(music.createSong(hex`003c000408040103001c0001dc00690000045e0100040000000000000000000005640001040003360000001000010d10002000010f20003000019530004000011440005000019050006000010c600070000195700078000118780080000116`), music.PlaybackMode.LoopingInBackground)
         blockSettings.writeNumber("saveData", 0)
         blockSettings.writeNumber("life", 5)
         load_map(0)
     }
 } else if (story.checkLastAnswer("Continue")) {
     music.stopAllSounds()
+    music.play(music.createSong(hex`003c000408040103001c0001dc00690000045e0100040000000000000000000005640001040003360000001000010d10002000010f20003000019530004000011440005000019050006000010c600070000195700078000118780080000116`), music.PlaybackMode.LoopingInBackground)
     load_map(blockSettings.readNumber("saveData"))
 }
 forever(function () {
@@ -4022,6 +4135,15 @@ forever(function () {
                 tiles.setWallAt(value, false)
             }
             hero.sayText("Proceed to the stairs.")
+        }
+    }
+})
+forever(function () {
+    if (PlayingGame == 1 && ded == 0) {
+        if (fighting == 1) {
+            music.play(music.createSong(hex`0078000408020109010e02026400000403780000040a000301000000640001c80000040100000000640001640000040100000000fa0004af00000401c80000040a00019600000414000501006400140005010000002c0104dc00000401fa0000040a0001c8000004140005d0076400140005d0070000c800029001f40105c201f4010a0005900114001400039001000005c201f4010500058403050032000584030000fa00049001000005c201f4010500058403c80032000584030500640005840300009001049001000005c201f4010500058403c80064000584030500c8000584030000f40105ac0d000404a00f00000a0004ac0d2003010004a00f0000280004ac0d9001010004a00f0000280002d00700040408070f0064000408070000c80003c800c8000e7d00c80019000e64000f0032000e78000000fa00032c01c8000ee100c80019000ec8000f0032000edc000000fa0003f401c8000ea901c80019000e90010f0032000ea4010000fa0001c8000004014b000000c800012c01000401c8000000c8000190010004012c010000c80002c800000404c8000f0064000496000000c80002c2010004045e010f006400042c010000640002c409000404c4096400960004f6090000f40102b80b000404b80b64002c0104f40b0000f401022003000004200300040a000420030000ea01029001000004900100040a000490010000900102d007000410d0076400960010d0070000c800520000000100050001020304080009000b000102030405060708090a140015000500010203041c001d00050001020304240025000b000102030405060708090a3000310005000102030438003900050001020304`), music.PlaybackMode.UntilDone)
+        } else if (false) {
+        	
         }
     }
 })
